@@ -162,3 +162,4 @@
 .psx-hero.right{justify-content:flex-end}.psx-hero.right .in{text-align:right}.psx-cover{position:absolute;inset:0;z-index:1}.psx-hero .in{z-index:2}
 .psx.edge{margin-bottom:0}
 .psx-slider .sl .ps-button{position:relative;z-index:2}
+.psx-price{font-size:22px;font-weight:600;margin:0 0 18px}.psx-price s{font-weight:400;opacity:.6;font-size:16px;margin-left:6px}
