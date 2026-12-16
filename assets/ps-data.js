@@ -50,8 +50,11 @@ const db = {
   async listPosts(){ return LIVE ? sbList('posts') : (load().posts||[]); },
   async savePost(x){ if(LIVE) return sbSave('posts',x.id,x); const d=load(); d.posts=d.posts||[]; up(d.posts,'id',x); save(d); return x; },
   async deletePost(id){ if(LIVE) return sbDel('posts',id); const d=load(); d.posts=(d.posts||[]).filter(x=>x.id!==id); save(d); },
-  async getSettings(){ if(LIVE){ const c=await client(); const {data}=await c.from('settings').select('data').eq('id','store').maybeSingle(); return {...DEFAULT_SETTINGS,...(data&&data.data||{})}; } return {...DEFAULT_SETTINGS,...load().settings}; },
-  async saveSettings(s){ if(LIVE) return sbSave('settings','store',s); const d=load(); d.settings=s; save(d); return s; },
+  async published(force){ if(LIVE) return null; if(!force&&this._pub!==undefined) return this._pub; try{ const r=await fetch((window.PS_API||'')+'/api/site?t='+Date.now(),{cache:'no-store'}); this._pub=r.ok?await r.json():null; }catch(e){ this._pub=null; } return this._pub; },
+  siteKey(ask){ let k=localStorage.getItem('ps_site_key'); if(!k&&ask){ k=prompt('Enter your site password to publish website changes live:'); if(k) localStorage.setItem('ps_site_key',k.trim()); } return k; },
+  async publish(s){ const W=['announcement','home','sections','menu','pages','customPages','styles','attrs','theme']; const o={}; W.forEach(k=>{ if(s[k]!==undefined) o[k]=s[k]; }); for(let t=0;t<2;t++){ const k=this.siteKey(true); if(!k) throw new Error('Not published — no site password'); const r=await fetch((window.PS_API||'')+'/api/site',{method:'POST',headers:{'Content-Type':'application/json','x-site-key':k},body:JSON.stringify(o)}); if(r.status===401){ localStorage.removeItem('ps_site_key'); alert('Wrong site password — try again.'); continue; } if(!r.ok) throw new Error('Publish failed: '+(await r.text())); this._pub=o; return true; } throw new Error('Not published'); },
+  async getSettings(){ if(LIVE){ const c=await client(); const {data}=await c.from('settings').select('data').eq('id','store').maybeSingle(); return {...DEFAULT_SETTINGS,...(data&&data.data||{})}; } const pub=await this.published(); return {...DEFAULT_SETTINGS,...load().settings,...(pub||{})}; },
+  async saveSettings(s){ if(LIVE) return sbSave('settings','store',s); const d=load(); d.settings=s; save(d); if(window.PS_ADMIN){ try{ await this.publish(s); }catch(e){ alert(e.message+'\nYour changes are saved in this browser only.'); } } return s; },
 
   /* discount check used at checkout */
   async checkDiscount(code, subtotalCents){
@@ -86,7 +89,9 @@ const db = {
   async sendTest(){ if(!LIVE) return {error:'Connect the database first'}; const c=await client(); const {data}=await c.auth.getSession(); const r=await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(data.session&&data.session.access_token||'')},body:JSON.stringify({test:true})}); return r.json(); },
   async uploadImage(file){
     if(LIVE){ const c=await client(); const path=Date.now()+'-'+file.name.replace(/[^\w.-]/g,''); const {error}=await c.storage.from('products').upload(path,file); if(error) throw error; return c.storage.from('products').getPublicUrl(path).data.publicUrl; }
-    return await new Promise(r=>{ const img=new Image(); img.onload=()=>{ const s=Math.min(1,1000/img.width); const cv=document.createElement('canvas'); cv.width=img.width*s; cv.height=img.height*s; cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); r(cv.toDataURL('image/jpeg',.8)); }; img.src=URL.createObjectURL(file); });
+    const small=await new Promise(r=>{ const img=new Image(); img.onload=()=>{ const s=Math.min(1,1000/img.width); const cv=document.createElement('canvas'); cv.width=img.width*s; cv.height=img.height*s; cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); r(cv.toDataURL('image/jpeg',.8)); }; img.src=URL.createObjectURL(file); });
+    if(window.PS_ADMIN){ try{ const k=this.siteKey(true); if(k){ const blob=await (await fetch(small)).blob(); const res=await fetch((window.PS_API||'')+'/api/upload?name='+encodeURIComponent((file.name||'img').replace(/\.[^.]+$/,'')+'.jpg'),{method:'POST',headers:{'Content-Type':'image/jpeg','x-site-key':k},body:blob}); if(res.ok) return (await res.json()).url; if(res.status===401) localStorage.removeItem('ps_site_key'); } }catch(e){} }
+    return small;
   },
   resetLocal(){ localStorage.removeItem(LKEY); }
 };
