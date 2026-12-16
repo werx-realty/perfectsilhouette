@@ -158,3 +158,7 @@
 .psx-flip .fr,.psx-flip .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.psx-flip .fr img{width:100%;height:100%;object-fit:cover}.psx-flip .fr span{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.9);padding:10px;font-size:14px;text-align:center}
 .psx-flip .bk{transform:rotateY(180deg);background:#25251f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center}.psx-flip .bk h3{font-family:var(--ps-serif);font-weight:400;font-size:22px;margin:0}.psx-flip .bk .pr{font-size:18px;margin:0}.psx-flip .bk a{color:#fff;font-size:13px}.psx-flip .bk .ps-button{cursor:pointer}
 @media(max-width:760px){.psx-car .psx-pc{flex-basis:70%}.psx-fx .g,.psx-flipg .g{grid-template-columns:1fr 1fr}.psx-pc .qa{opacity:1;transform:none;position:static;margin-top:6px}}
+
+.psx-hero.right{justify-content:flex-end}.psx-hero.right .in{text-align:right}.psx-cover{position:absolute;inset:0;z-index:1}.psx-hero .in{z-index:2}
+.psx.edge{margin-bottom:0}
+.psx-slider .sl .ps-button{position:relative;z-index:2}
