@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /cart
+Disallow: /checkout
+Sitemap: https://perfectsilhouette27.com/sitemap.xml
