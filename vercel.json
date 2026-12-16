@@ -7,6 +7,10 @@
    "destination": "/product"
   },
   {
+   "source": "/p/:slug",
+   "destination": "/page"
+  },
+  {
    "source": "/admin/:path*",
    "destination": "/admin/index.html"
   }

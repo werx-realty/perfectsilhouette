@@ -110,6 +110,19 @@ function initCheckout(){const el=document.querySelector('[data-checkout]');if(!e
 async function loadLive(){if(!window.PSDB)return;try{const [ps,cs,st]=await Promise.all([PSDB.listProducts(),PSDB.listCollections(),PSDB.getSettings()]);
  if(ps&&ps.length){P=ps.filter(p=>p.status!=='draft');BY={};P.forEach(p=>BY[p.h]=p);}if(cs&&cs.length)COLLS=cs;if(st)SET=st;
  if(st&&st.announcement)document.querySelectorAll('.ps-announcement').forEach(a=>a.textContent=st.announcement);}catch(e){console.warn('Live data unavailable',e)}}
+/* builder sections */
+function secHTML(x){return window.PSX?PSX.render(x,{card,BY}):''}
+function applySections(){const home=document.querySelector('.ps-home');if(!home)return;const secs=(SET.sections||[]).filter(x=>!x.hidden);if(!secs.length)return;if(window.PSX)PSX.loadFonts(PSX.fontsUsed(secs));
+ const benefits=home.querySelector('.ps-benefits'),prodSec=home.querySelector('.ps-products')&&home.querySelector('.ps-products').closest('section'),bout=home.querySelector('.ps-boutiques');
+ const at={top:benefits,middle:prodSec};
+ ['top','middle','bottom'].forEach(pos=>{const html=secs.filter(x=>(x.pos||'bottom')===pos).map(secHTML).join('');if(!html)return;
+  if(pos==='bottom'&&bout)bout.insertAdjacentHTML('beforebegin',html);else if(at[pos])at[pos].insertAdjacentHTML('afterend',html);else home.insertAdjacentHTML('beforeend',html)});}
+function applyMenu(){const M=SET.menu;if(!M||!M.length)return;
+ const html=M.map(m=>m.children&&m.children.length?`<details class="ps-nav-group"><summary>${esc(m.label)}</summary><div>${m.children.map(c=>`<a href="${esc(c.link)}">${esc(c.label)}</a>`).join('')}</div></details>`:`<a href="${esc(m.link)}">${esc(m.label)}</a>`).join('');
+ document.querySelectorAll('.ps-desktop-nav, .ps-mobile-menu nav').forEach(n=>n.innerHTML=html);}
+function renderCustomPage(){const box=document.querySelector('[data-custom-page]');if(!box)return;const slug=decodeURIComponent(location.pathname.split('/').filter(Boolean).pop());const pg=(SET.customPages||[]).find(p=>p.slug===slug&&!p.hidden);
+ if(!pg){box.innerHTML='<p class="ps-empty">Page not found. <a href="/">Go home</a></p>';return}document.title=pg.title+' – Perfect Silhouette';
+ box.innerHTML=`${pg.img?`<section class="psx psx-hero ${pg.fit?'fit':''}" style="min-height:360px"><img class="bg" src="${IMG(pg.img,1800)}" alt=""></section>`:''}<div class="ps-custom-page ps-prose"><h1>${esc(pg.title)}</h1>${pg.html||''}</div>`;}
 function applyContent(){const path=location.pathname.replace(/\.html$/,'').replace(/\/index$/,'')||'/';
  const h=SET.home||{};if((path==='/'||path==='')&&document.querySelector('.ps-hero')){const hero=document.querySelector('.ps-hero');
   const set=(sel,v,attr)=>{const e=hero.querySelector(sel);if(e&&v!=null&&v!==''){if(attr)e.setAttribute(attr,v);else e.innerHTML=v}};
@@ -122,7 +135,7 @@ function applyContent(){const path=location.pathname.replace(/\.html$/,'').repla
  const pg=(SET.pages||{})[path];if(pg){const box=document.querySelector('main .ps-prose, main .ps-contact');if(box)box.innerHTML=pg}}
 function captureSource(){const u=new URLSearchParams(location.search);const src=u.get('utm_source')||u.get('ref');if(src)store.set('ps_src',{src,campaign:u.get('utm_campaign')||'',t:Date.now()});
  const add=u.get('add');if(add){const [h,vi]=add.split(':');if(BY[h]){const i=+vi||Math.max(0,BY[h].v.findIndex(v=>v[5]));addToCart(h,i,1);}}}
-document.addEventListener('DOMContentLoaded',async()=>{updateCount();await loadLive();applyContent();captureSource();renderLiveProduct();initProduct();initCollection();initSearch();initCart();initCheckout();
+document.addEventListener('DOMContentLoaded',async()=>{updateCount();await loadLive();applyMenu();applyContent();applySections();renderCustomPage();captureSource();renderLiveProduct();initProduct();initCollection();initSearch();initCart();initCheckout();
  document.querySelectorAll('.ps-language button[lang="es"]').forEach(b=>b.onclick=e=>{e.preventDefault();const t=document.querySelector('.ps-toast')||document.body.appendChild(Object.assign(document.createElement('div'),{className:'ps-toast'}));t.textContent='Español — coming soon';t.style.display='block';setTimeout(()=>t.style.display='none',2200)});
 });
 })();

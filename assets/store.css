@@ -98,3 +98,22 @@
 .ps-acct input{width:100%;border:1px solid var(--ps-line);padding:12px;margin-bottom:10px}
 .ps-acct .ps-button{width:100%;border:0;cursor:pointer}
 .ps-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ps-ink);color:#fff;padding:12px 18px;font-size:12px;z-index:300;display:none}
+
+/* ---- builder sections (added from Admin → Online Store) ---- */
+.psx{margin:0 auto 60px;max-width:1200px;padding:0 20px}
+.psx-hero{position:relative;min-height:480px;display:flex;align-items:center;overflow:hidden;background:var(--ps-cream);margin:0 0 60px;max-width:none;padding:0}
+.psx-hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.psx-hero.fit img.bg{object-fit:contain}
+.psx-hero.shade::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.05))}
+.psx-hero .in{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:60px 40px;width:100%}
+.psx-hero.center .in{text-align:center}.psx-hero h2{font-family:var(--ps-serif);font-weight:400;font-size:52px;line-height:1.05;margin:0 0 14px;color:var(--ps-ink)}
+.psx-hero.shade h2,.psx-hero.shade p{color:#fff}.psx-hero p{max-width:520px;font-size:16px;line-height:1.6;color:var(--ps-muted)}.psx-hero.center p{margin-left:auto;margin-right:auto}
+.psx-banner{display:block;text-align:center;padding:16px 20px;font-size:15px;letter-spacing:.04em;margin:0 0 60px;max-width:none}
+.psx-cta{text-align:center;padding:64px 30px;border-radius:2px}.psx-cta h2{font-family:var(--ps-serif);font-weight:400;font-size:38px;margin:0 0 10px}.psx-cta p{max-width:560px;margin:0 auto 22px;line-height:1.6}
+.psx h2.t{font-family:var(--ps-serif);font-weight:400;font-size:34px;margin:0 0 22px;color:var(--ps-ink)}
+.psx-collage .g{display:grid;gap:12px;grid-template-columns:repeat(var(--n),1fr)}.psx-collage .g.n3{grid-template-columns:2fr 1fr 1fr}.psx-collage .g.n5{grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr}
+.psx-collage .g.n5 a:first-child{grid-row:span 2}.psx-collage a{position:relative;display:block;min-height:280px;overflow:hidden;background:var(--ps-cream)}
+.psx-collage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.psx-collage a.fit img{object-fit:contain}.psx-collage a:hover img{transform:scale(1.04)}
+.psx-collage span{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--ps-ink);padding:8px 14px;font-size:13px;letter-spacing:.04em}
+.psx-products .ps-products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.psx .more{text-align:center;margin-top:24px}
+@media(max-width:760px){.psx-hero h2{font-size:34px}.psx-hero{min-height:380px}.psx-collage .g,.psx-collage .g.n3,.psx-collage .g.n5{grid-template-columns:1fr 1fr}.psx-collage .g.n5 a:first-child{grid-row:auto;grid-column:span 2}.psx-products .ps-products{grid-template-columns:1fr 1fr}}
+.ps-custom-page{max-width:820px;margin:0 auto;padding:50px 20px 70px}.ps-custom-page h1{font-family:var(--ps-serif);font-weight:400;font-size:44px;margin:0 0 20px}
