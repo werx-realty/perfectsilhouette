@@ -108,7 +108,7 @@ begin
     'source', case when is_pos then src else 'web' end, 'store', case when is_pos then store end,
     'method', case when is_pos then p_order->>'method' end, 'tendered', case when is_pos then coalesce((p_order->>'tendered')::int,0) else 0 end,
     'cashier', case when is_pos then p_order->>'cashier' else '' end,
-    'ref', coalesce(p_order->>'ref',''), 'campaign', coalesce(p_order->>'campaign',''),
+    'smsOptIn', coalesce((p_order->>'smsOptIn')::boolean, false), 'ref', coalesce(p_order->>'ref',''), 'campaign', coalesce(p_order->>'campaign',''),
     'log', jsonb_build_array(jsonb_build_object('t', now(), 'm', case when is_pos and src = 'tiktok' then 'Imported from TikTok Shop' when is_pos then 'Sold in store · ' || coalesce(store,'') || ' · ' || coalesce(p_order->>'method','') else 'Order placed' end))));
   email := lower(coalesce(p_order->'customer'->>'email',''));
   if email <> '' then

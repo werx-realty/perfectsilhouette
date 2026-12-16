@@ -65,7 +65,9 @@ const db = {
   },
   /* place an order from the storefront */
   async createOrder(order){
-    if(LIVE){ const c=await client(); const {data,error}=await c.rpc('place_order',{p_order:order}); if(error) throw error; return data; }
+    if(LIVE){ const c=await client(); const {data,error}=await c.rpc('place_order',{p_order:order}); if(error) throw error;
+      try{ fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderId:data.id}),keepalive:true}); }catch(e){}
+      return data; }
     const d=load(); order.number = 1001 + d.orders.length; d.orders.unshift(order);
     order.items.forEach(it=>takeStock(d.products.find(p=>p.h===it.h),it.vi,it.q,order.store));
     const em=(order.customer.email||'').toLowerCase(); if(!em){ save(d); return {id:order.id, number:order.number}; } const cu=d.customers.find(c=>c.email===em)||{email:em, first:order.customer.first, last:order.customer.last, phone:order.customer.phone, created:order.date, notes:''};
@@ -80,6 +82,8 @@ const db = {
   async listAdmins(){ if(!LIVE) return []; const c=await client(); const {data}=await c.from('admins').select('email'); return (data||[]).map(r=>r.email); },
   async addAdmin(email){ const c=await client(); const {error}=await c.from('admins').insert({email:email.toLowerCase()}); if(error) throw error; },
   async removeAdmin(email){ const c=await client(); const {error}=await c.from('admins').delete().eq('email',email); if(error) throw error; },
+  async notifyStatus(){ try{ const r=await fetch('/api/notify'); return r.ok?await r.json():{sms:false,email:false,db:false}; }catch(e){ return {sms:false,email:false,db:false,offline:true}; } },
+  async sendTest(){ if(!LIVE) return {error:'Connect the database first'}; const c=await client(); const {data}=await c.auth.getSession(); const r=await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(data.session&&data.session.access_token||'')},body:JSON.stringify({test:true})}); return r.json(); },
   async uploadImage(file){
     if(LIVE){ const c=await client(); const path=Date.now()+'-'+file.name.replace(/[^\w.-]/g,''); const {error}=await c.storage.from('products').upload(path,file); if(error) throw error; return c.storage.from('products').getPublicUrl(path).data.publicUrl; }
     return await new Promise(r=>{ const img=new Image(); img.onload=()=>{ const s=Math.min(1,1000/img.width); const cv=document.createElement('canvas'); cv.width=img.width*s; cv.height=img.height*s; cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); r(cv.toDataURL('image/jpeg',.8)); }; img.src=URL.createObjectURL(file); });
