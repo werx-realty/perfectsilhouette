@@ -126,7 +126,8 @@ function renderCustomPage(){const box=document.querySelector('[data-custom-page]
  box.innerHTML=`${pg.img?`<section class="psx psx-hero ${pg.fit?'fit':''}" style="min-height:360px"><img class="bg" src="${IMG(pg.img,1800)}" alt=""></section>`:''}<div class="ps-custom-page ps-prose"><h1>${esc(pg.title)}</h1><div class="ps-cp-body">${pg.html||''}</div></div>`;}
 function origEl(k){return document.querySelector(`[data-edit="${k}"]`)}
 function applyOrig(){const O=(SET.home||{}).orig||{};const home=!!document.querySelector('.ps-home');Object.entries(O).forEach(([k,o])=>{if(!o||(k!=='orig:footer'&&!home))return;const e=origEl(k);if(!e)return;if(o.html!=null)e.innerHTML=o.html;if(o.hidden){if(EDITOR)e.style.opacity='.35';else e.style.display='none'}})}
-function applyContent(){markEdit();applyOrig();const path=location.pathname.replace(/\.html$/,'').replace(/\/index$/,'')||'/';
+function enhanceReviews(){const g=document.querySelector('.ps-google-reviews');if(!g||g.dataset.enh||!window.PSX)return;g.dataset.enh=1;g.innerHTML=PSX.render({type:'reviews',kicker:'Google reviews',title:'Loved by our customers'},{BY})}
+function applyContent(){enhanceReviews();markEdit();applyOrig();const path=location.pathname.replace(/\.html$/,'').replace(/\/index$/,'')||'/';
  const h=SET.home||{};if((path==='/'||path==='')&&document.querySelector('.ps-hero')){const hero=document.querySelector('.ps-hero');
   const set=(sel,v,attr)=>{const e=hero.querySelector(sel);if(e&&v!=null&&v!==''){if(attr)e.setAttribute(attr,v);else e.innerHTML=v}};
   set('.ps-kicker',h.kicker&&esc(h.kicker));set('h1',h.title&&esc(h.title).replace(/\n/g,'<br>'));set('.ps-hero-copy > p:not(.ps-kicker)',h.text&&esc(h.text));
