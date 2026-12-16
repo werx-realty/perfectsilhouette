@@ -55,6 +55,41 @@ label{display:block;font-size:12px;font-weight:600;margin:0 0 4px;color:var(--te
 .timeline div{border-left:2px solid var(--line);padding:0 0 12px 12px;position:relative}.timeline div::before{content:"";position:absolute;left:-6px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
 @media(max-width:900px){nav.side{position:fixed;left:-240px;z-index:30;transition:left .2s}nav.side.open{left:0}.cols,.stats,.grid3{grid-template-columns:1fr}.menu-btn{display:inline-block!important}main{padding:16px}}
 .menu-btn{display:none;background:#303030;color:#fff;border:0;border-radius:8px;padding:6px 10px}
+
+/* ---- dashboard look (black sidebar, red accent) ---- */
+:root{--accent:#d71920}
+.top{display:none}
+.wrap{min-height:100vh}
+nav.side{background:#0b0b0b;width:230px;padding:0 10px 20px;top:0;height:100vh;border-right:3px solid #d71920}
+nav.side .logo{display:block;padding:26px 12px 24px;margin:0 -10px 14px;background:#000;text-align:center}
+nav.side .logo img{height:54px;filter:invert(1) brightness(2)}
+nav.side a{color:#e9e9e9;font-size:15px;padding:11px 14px;border-radius:10px;margin-bottom:4px}
+nav.side a:hover{background:#1c1c1c}
+nav.side a.on{background:linear-gradient(180deg,#e3262d,#c3141b);color:#fff;font-weight:700;box-shadow:0 4px 14px rgba(215,25,32,.35)}
+nav.side .ic{opacity:1;width:22px;display:inline-flex;justify-content:center}nav.side .ic svg{width:19px;height:19px;fill:currentColor}
+nav.side .sep{border-color:#262626}nav.side .badge{background:#d71920;color:#fff}
+.tb{display:flex;align-items:center;gap:14px;margin:-4px 0 22px}.tb .search{flex:1;max-width:420px;border-radius:10px}
+.tb .sp{flex:1}.bell{position:relative;background:none;border:0;padding:6px;color:var(--text)}.bell svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8}
+.bell b{position:absolute;top:0;right:0;background:#d71920;color:#fff;border-radius:50%;font-size:10px;min-width:17px;height:17px;display:flex;align-items:center;justify-content:center}
+.user{display:flex;align-items:center;gap:10px;font-weight:700;border-left:1px solid var(--line);padding-left:14px;cursor:pointer;position:relative}
+.user .av{width:40px;height:40px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.user .menu{display:none;position:absolute;right:0;top:48px;background:var(--panel);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.15);min-width:170px;padding:6px;z-index:40}.user.open .menu{display:block}
+.user .menu a,.user .menu button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;background:none;color:var(--text);border-radius:8px;font-weight:500}.user .menu a:hover,.user .menu button:hover{background:var(--hover)}
+.dash-h{border-left:5px solid #d71920;padding-left:18px;margin-bottom:26px}.dash-h h1{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.dash-h p{margin:6px 0 0;color:var(--muted);font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
+.kpi{background:var(--panel);border-radius:14px;padding:22px 20px;display:flex;align-items:center;gap:16px;box-shadow:0 6px 18px rgba(0,0,0,.08);border-left:4px solid #d71920;cursor:pointer;position:relative}
+.kpi.blk{border-left-color:#111}.kpi .ico{width:62px;height:62px;border-radius:50%;background:#d71920;display:flex;align-items:center;justify-content:center;flex:none}.kpi.blk .ico{background:#111}
+.kpi .ico svg{width:30px;height:30px;fill:#fff}.kpi small{font-size:14px;font-weight:500;color:var(--text)}.kpi b{display:block;font-size:30px;font-weight:800;margin-top:2px}
+.kpi .go{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--hover);display:flex;align-items:center;justify-content:center;font-weight:700}
+.bcard{background:var(--panel);border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.08);overflow:hidden;margin-bottom:22px}
+.bcard>header{background:#111;color:#fff;display:flex;align-items:center;gap:12px;padding:16px 22px;font-size:19px;font-weight:700}.bcard>header svg{width:24px;height:24px;fill:#fff}
+.bcard>header a{margin-left:auto;color:#fff;font-size:15px}.bcard>header a span{color:#e3262d}
+.bcard .bd{padding:18px 22px}.empty{text-align:center;padding:40px 10px}.empty svg{width:120px;height:110px}.empty b{display:block;font-size:20px;margin-top:8px}.empty p{color:var(--muted);margin:4px 0 0}
+.todo a{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px;padding:8px 0;color:#1d4ed8}.todo svg{width:24px;height:24px;flex:none;fill:none;stroke:#1d4ed8;stroke-width:1.8}
+.redbtn{background:linear-gradient(180deg,#c3141b,#9e0f15);color:#fff;border:0;border-radius:24px;padding:11px 22px;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.dash-cols{display:grid;grid-template-columns:1.85fr 1fr;gap:22px;align-items:start}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.dash-cols{grid-template-columns:1fr}}
+@media(max-width:900px){nav.side{height:100vh}}
 </style></head>
 <body>
 <div id="app"></div>
@@ -85,11 +120,20 @@ let S={posts:[],products:[],collections:[],orders:[],customers:[],discounts:[],s
 async function loadAll(){const [p,c,o,cu,d,s]=await Promise.all([PSDB.listProducts(),PSDB.listCollections(),PSDB.listOrders(),PSDB.listCustomers(),PSDB.listDiscounts(),PSDB.getSettings()]);
  S.posts=await PSDB.listPosts();S={...S,products:p,collections:c,orders:o.sort((a,b)=>(b.date||'').localeCompare(a.date||'')),customers:cu,discounts:d,settings:s};}
 
+
+const ICO={home:'<svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v9h6v-6h2v6h6v-9h3z"/></svg>',orders:'<svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3v5h5M8 11h8v2H8zm0 4h8v2H8z"/></svg>',products:'<svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zm0 2.3L18.6 8 12 11.7 5.4 8z"/></svg>',inventory:'<svg viewBox="0 0 24 24"><path d="M3 4h18v4H3zm1 6h16v10H4zm5 2v2h6v-2z"/></svg>',collections:'<svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>',customers:'<svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM1 20c0-3.3 3.6-6 8-6s8 2.7 8 6zm16.5-5.9c2.9.4 5.5 2.4 5.5 5.9h-4.5c0-2.4-.4-4.2-1-5.9z"/></svg>',discounts:'<svg viewBox="0 0 24 24"><path d="M21 12 12 3H3v9l9 9zM7.5 9A1.5 1.5 0 1 1 9 7.5 1.5 1.5 0 0 1 7.5 9z"/></svg>',marketing:'<svg viewBox="0 0 24 24"><path d="M3 10v4h3l6 4V6L6 10zm13 2a4 4 0 0 0-2-3.5v7A4 4 0 0 0 16 12zm-2-8v2a7 7 0 0 1 0 12v2a9 9 0 0 0 0-16z"/></svg>',remarketing:'<svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v9h14v-9h3zm-2 15v-5h4v5z"/></svg>',store:'<svg viewBox="0 0 24 24"><path d="M4 4h16l1 5a3 3 0 0 1-5 2 3 3 0 0 1-4 0 3 3 0 0 1-4 0 3 3 0 0 1-5-2zm1 9h14v8H5z"/></svg>',analytics:'<svg viewBox="0 0 24 24"><path d="M3 20h18v2H3zm2-8h3v6H5zm5-5h3v11h-3zm5 3h3v8h-3zm-9.5-1 4-4 3 3 5-5 1.4 1.4-6.4 6.4-3-3-2.6 2.6z"/></svg>',pos:'<svg viewBox="0 0 24 24"><path d="M5 2h14v8H5zm2 2v4h10V4zM3 12h18v10H3zm3 3v2h2v-2zm4 0v2h2v-2zm4 0v2h4v-2z"/></svg>',settings:'<svg viewBox="0 0 24 24"><path d="m19.4 13 2-1.6-2-3.4-2.4.9a7 7 0 0 0-1.7-1L15 5h-4l-.4 2.9a7 7 0 0 0-1.7 1L6.5 8l-2 3.4 2 1.6a7 7 0 0 0 0 2L4.6 16.6l2 3.4 2.4-.9a7 7 0 0 0 1.7 1L11 23h4l.4-2.9a7 7 0 0 0 1.7-1l2.4.9 2-3.4-2-1.6a7 7 0 0 0 0-2zM13 17a3 3 0 1 1 3-3 3 3 0 0 1-3 3z" transform="translate(-1 -2)"/></svg>',
+ money:'<svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zm9 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 8v2a2 2 0 0 0 2-2zm12 0a2 2 0 0 0 2 2V8zM5 16h2a2 2 0 0 0-2-2zm14 0v-2a2 2 0 0 0-2 2z"/></svg>',bag:'<svg viewBox="0 0 24 24"><path d="M7 7V6a5 5 0 0 1 10 0v1h3l1 15H3L4 7zm2 0h6V6a3 3 0 0 0-6 0z"/></svg>',cal:'<svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 8v10h12V10zm2 2h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zm-8 4h2v2H8zm4 0h2v2h-2z"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M3 20h18v2H3zm1-4 5-5 3 3 6-6v3h2V4h-7v2h3l-4 4-3-3-6.4 6.4z"/></svg>',bolt:'<svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',doc:'<svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zm2 9h8v2H8zm0 4h8v2H8zm0-8h5v2H8z"/></svg>'};
+const ICMAP={home:'home',orders:'orders',products:'products',inventory:'inventory',collections:'collections',customers:'customers',discounts:'discounts',marketing:'marketing',remarketing:'remarketing',store:'store',analytics:'analytics',pos:'pos',settings:'settings'};
 const NAV=[['home','⌂','Home'],['orders','▤','Orders'],['products','◈','Products'],['inventory','▥','Inventory'],['collections','▦','Collections'],['customers','☺','Customers'],['discounts','%','Discounts'],['marketing','✦','Marketing'],['remarketing','⌂','Real Estate Marketing'],['store','▧','Online Store'],['analytics','▮','Analytics'],['sep'],['pos','▣','Point of Sale ↗'],['settings','⚙','Settings']];
 function shell(route,body){
  const unf=S.orders.filter(o=>o.status!=='cancelled'&&o.fulfillment!=='fulfilled').length;
- app.innerHTML=`<div class="top"><button class="menu-btn" onclick="$('nav.side').classList.toggle('open')">☰</button><span class="brand">Perfect Silhouette</span><input id="gsearch" placeholder="Search products, orders, customers" value=""><div class="me"><a href="/" target="_blank" style="color:#fff">View store ↗</a><button onclick="logout()">Log out</button></div></div>
- <div class="wrap"><nav class="side">${NAV.map(n=>n[0]==='sep'?'<div class="sep"></div>':n[0]==='pos'?`<a href="/pos" target="_blank"><span class="ic">${n[1]}</span>${n[2]}</a>`:`<a href="#/${n[0]}" class="${route===n[0]?'on':''}"><span class="ic">${n[1]}</span>${n[2]}${n[0]==='orders'&&unf?`<span class="badge">${unf}</span>`:''}</a>`).join('')}</nav><main><div class="page">${PSDB.live?'':'<div class="banner"><b>Preview mode:</b> data is saved in this browser only. It moves to the database automatically once it is connected.</div>'}${body}</div></main></div>`;
+ const who=(window._who||'Admin'),ini=who.split(/[\s@.]/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('');
+ const icon=k=>`<span class="ic">${ICO[ICMAP[k]]||''}</span>`;
+ app.innerHTML=`<div class="wrap"><nav class="side"><a class="logo" href="#/home"><img src="https://cdn.shopify.com/s/files/1/0546/0964/1651/files/logo-perfect-silhouette-170.png?width=300" alt="Perfect Silhouette"></a>${NAV.map(n=>n[0]==='sep'?'<div class="sep"></div>':n[0]==='pos'?`<a href="/pos" target="_blank">${icon('pos')}${n[2]}</a>`:`<a href="#/${n[0]}" class="${route===n[0]?'on':''}" onclick="document.querySelector('nav.side').classList.remove('open')">${icon(n[0])}${n[2]}${n[0]==='orders'&&unf?`<span class="badge">${unf}</span>`:''}</a>`).join('')}</nav>
+ <main><div class="page"><div class="tb"><button class="menu-btn" onclick="$('nav.side').classList.toggle('open')">☰</button><input class="search" id="gsearch" placeholder="Search products, orders, customers"><span class="sp"></span><a class="btn" href="/" target="_blank">View store ↗</a>
+ <button class="bell" title="${unf} orders to fulfill" onclick="location.hash='#/orders/unfulfilled'"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>${unf?`<b>${unf}</b>`:''}</button>
+ <div class="user" onclick="this.classList.toggle('open')"><span class="av">${ini||'A'}</span><span>${esc(who)}</span> ▾<div class="menu"><a href="#/settings">Settings</a><a href="/pos" target="_blank">Point of Sale</a><button onclick="logout()">Log out</button></div></div></div>
+ ${PSDB.live?'':'<div class="banner"><b>Preview mode:</b> data is saved in this browser only. It moves to the database automatically once it is connected.</div>'}${body}</div></main></div>`;
  $('#gsearch').onkeydown=e=>{if(e.key==='Enter'){location.hash='#/search/'+encodeURIComponent(e.target.value)}};
 }
 async function logout(){await PSDB.signOut();location.reload()}
@@ -103,15 +147,17 @@ const chan=o=>o.source==='pos'?'POS · '+esc(storeName(o.store)):o.source==='tik
 const pStock=p=>p.v.filter(v=>v[5]).length;
 
 function pageHome(){
- const now=Date.now(),day=864e5,last30=S.orders.filter(o=>o.status!=='cancelled'&&now-new Date(o.date)<30*day);
- const sales=last30.reduce((a,o)=>a+orderTotal(o),0),today=S.orders.filter(o=>o.status!=='cancelled'&&new Date(o.date).toDateString()===new Date().toDateString());
- const out=S.products.filter(p=>p.status!=='draft'&&!p.v.some(v=>v[5]));
- shell('home',`<div class="hd"><h1>Home</h1></div>
- <div class="stats"><div class="stat"><small>Sales today</small><b>${money(today.reduce((a,o)=>a+orderTotal(o),0))}</b></div><div class="stat"><small>Sales · last 30 days</small><b>${money(sales)}</b></div><div class="stat"><small>Orders · last 30 days</small><b>${last30.length}</b></div><div class="stat"><small>Average order value</small><b>${money(last30.length?sales/last30.length:0)}</b></div></div>
- <div class="cols"><div class="card tbl"><div class="tools"><b>Recent orders</b><span class="sp" style="flex:1"></span><a href="#/orders">View all</a></div>${orderTable(S.orders.slice(0,8))}</div>
- <div><div class="card"><h2>Things to do</h2><p><a href="#/orders/unfulfilled">${S.orders.filter(o=>o.status!=='cancelled'&&o.fulfillment!=='fulfilled').length} orders to fulfill</a></p><p><a href="#/orders/unpaid">${S.orders.filter(o=>o.status!=='cancelled'&&o.payment!=='paid').length} orders with payment pending</a></p><p><a href="#/products/soldout">${out.length} products sold out</a></p></div>
- <div class="card"><h2>Store</h2><p class="muted">${S.products.length} products · ${S.collections.length} collections · ${S.customers.length} customers</p><a class="btn" href="#/products/new">Add product</a></div></div></div>`);}
-
+ const now=Date.now(),day=864e5,ok=S.orders.filter(o=>o.status!=='cancelled'),last30=ok.filter(o=>now-new Date(o.date)<30*day);
+ const sales=last30.reduce((a,o)=>a+o.total,0),today=ok.filter(o=>new Date(o.date).toDateString()===new Date().toDateString());
+ const out=S.products.filter(p=>p.status!=='draft'&&!p.v.some(v=>v[5]));const unf=ok.filter(o=>o.fulfillment!=='fulfilled').length,unpaid=ok.filter(o=>o.payment!=='paid').length;
+ const k=(cls,ic,label,val,href)=>`<div class="kpi ${cls}" onclick="location.hash='${href}'"><span class="ico">${ICO[ic]}</span><div><small>${label}</small><b>${val}</b></div><span class="go">→</span></div>`;
+ const chk='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>';
+ shell('home',`<div class="dash-h"><h1>Dashboard</h1><p>Welcome back! Here's your activity at a glance.</p></div>
+ <div class="kpis">${k('','money','Sales Today',money(today.reduce((a,o)=>a+o.total,0)),'#/analytics')}${k('blk','orders','Orders (30 Days)',last30.length,'#/orders')}${k('','cal','Sales (30 Days)',money(sales),'#/analytics')}${k('blk','chart','Average Order Value',money(last30.length?sales/last30.length:0),'#/analytics')}</div>
+ <div class="dash-cols"><div class="bcard"><header>${ICO.doc} Recent Orders <a href="#/orders">View All <span>→</span></a></header>
+ ${S.orders.length?orderTable(S.orders.slice(0,8)):`<div class="empty"><svg viewBox="0 0 120 110"><path d="M10 55h100" stroke="#e5e5e5" stroke-width="4"/><path d="M20 45h80M25 65h70" stroke="#efefef" stroke-width="3"/><rect x="38" y="10" width="44" height="58" rx="5" fill="#fff" stroke="#111" stroke-width="4"/><path d="M47 25h26M47 35h26M47 45h18" stroke="#111" stroke-width="4"/><circle cx="82" cy="70" r="15" fill="#fff" stroke="#111" stroke-width="4"/><path d="M82 70V60a10 10 0 0 1 10 10z" fill="#111"/></svg><b>No orders yet</b><p>Orders will appear here once you start receiving them.</p></div>`}</div>
+ <div><div class="bcard"><header>${ICO.bolt} Things to do</header><div class="bd todo"><a href="#/orders/unfulfilled">${chk} ${unf} orders to fulfill</a><a href="#/orders/unpaid">${chk} ${unpaid} orders with payment pending</a><a href="#/products/soldout">${chk} ${out.length} products sold out</a><a href="#/marketing">${chk} Schedule your next post</a></div></div>
+ <div class="bcard"><header>${ICO.bag} Store</header><div class="bd"><p style="display:flex;gap:10px;align-items:center;font-size:15px;margin:0 0 16px">${ICO.products.replace('<svg','<svg style="width:26px;height:26px"')} ${S.products.length} products • ${S.collections.length} categories • ${customersAll().length} customers</p><button class="redbtn" onclick="location.hash='#/products/new'">⊕ Add product</button></div></div></div></div>`);}
 function orderTable(list){ if(!list.length) return '<p class="muted" style="padding:16px">No orders yet. Orders from the store checkout show up here.</p>';
  return `<table><thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Channel</th><th class="right">Total</th><th>Payment</th><th>Fulfillment</th><th>Items</th></tr></thead><tbody>${list.map(o=>`<tr class="row" onclick="location.hash='#/order/${o.id}'"><td><b>#${o.number||o.id}</b></td><td>${fmtDate(o.date)}</td><td>${esc((o.customer.first||'')+' '+(o.customer.last||''))||'<span class=muted>Walk-in</span>'}</td><td>${chan(o)}</td><td class="right">${money(orderTotal(o))}</td><td>${payPill(o)}</td><td>${fulPill(o)}</td><td>${o.items.reduce((a,i)=>a+i.q,0)}</td></tr>`).join('')}</tbody></table>`;}
 
@@ -442,7 +488,7 @@ window.onhashchange=()=>{closeDrawer();route()};
 async function start(){const s=await PSDB.session();if(!s){app.innerHTML=`<div class="card login"><img src="https://cdn.shopify.com/s/files/1/0546/0964/1651/files/logo-perfect-silhouette-170.png?width=300" alt="Perfect Silhouette"><h1 style="text-align:center;margin-bottom:16px">Log in</h1><div class="f"><label>Email</label><input id="le" type="email" autocomplete="username"></div><div class="f"><label>Password</label><input id="lp" type="password" autocomplete="current-password"></div><button class="btn pri" style="width:100%" id="lb">Log in</button><p class="muted" id="lm" style="text-align:center"></p><p style="text-align:center"><a href="#" id="lsu">First time? Create the owner account</a></p></div>`;
  const go=async up=>{$('#lm').textContent='…';const r=up?await PSDB.signUp($('#le').value,$('#lp').value):await PSDB.signIn($('#le').value,$('#lp').value);if(r.error){$('#lm').textContent=r.error;return}if(up){$('#lm').textContent='Account created. Check your email to confirm, then log in.';return}start()};
  $('#lb').onclick=()=>go(false);$('#lp').onkeydown=e=>{if(e.key==='Enter')go(false)};$('#lsu').onclick=e=>{e.preventDefault();go(true)};return}
- app.innerHTML='<p style="padding:40px;text-align:center" class="muted">Loading…</p>';
+ app.innerHTML='<p style="padding:40px;text-align:center" class="muted">Loading…</p>';window._who=(s&&s.user&&s.user.email)||localStorage.getItem('ps_admin_name')||'Admin';
  try{await loadAll()}catch(e){app.innerHTML=`<div class="card login"><h2>Can't load store data</h2><p>${esc(e.message)}</p><p class="muted">This account may not be an admin yet.</p><button class="btn" onclick="logout()">Log out</button></div>`;return}
  route()}
 start();
