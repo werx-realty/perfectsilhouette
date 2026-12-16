@@ -47,6 +47,9 @@ const db = {
   async listDiscounts(){ return LIVE ? sbList('discounts') : load().discounts; },
   async saveDiscount(x){ if(LIVE) return sbSave('discounts',x.code,x); const d=load(); up(d.discounts,'code',x); save(d); return x; },
   async deleteDiscount(code){ if(LIVE) return sbDel('discounts',code); const d=load(); d.discounts=d.discounts.filter(x=>x.code!==code); save(d); },
+  async listPosts(){ return LIVE ? sbList('posts') : (load().posts||[]); },
+  async savePost(x){ if(LIVE) return sbSave('posts',x.id,x); const d=load(); d.posts=d.posts||[]; up(d.posts,'id',x); save(d); return x; },
+  async deletePost(id){ if(LIVE) return sbDel('posts',id); const d=load(); d.posts=(d.posts||[]).filter(x=>x.id!==id); save(d); },
   async getSettings(){ if(LIVE){ const c=await client(); const {data}=await c.from('settings').select('data').eq('id','store').maybeSingle(); return {...DEFAULT_SETTINGS,...(data&&data.data||{})}; } return {...DEFAULT_SETTINGS,...load().settings}; },
   async saveSettings(s){ if(LIVE) return sbSave('settings','store',s); const d=load(); d.settings=s; save(d); return s; },
 

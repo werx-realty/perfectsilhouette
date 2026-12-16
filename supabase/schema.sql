@@ -7,6 +7,7 @@ create table if not exists orders      (id text primary key, data jsonb not null
 create table if not exists customers   (id text primary key, data jsonb not null, created_at timestamptz default now(), updated_at timestamptz default now());
 create table if not exists discounts   (id text primary key, data jsonb not null, created_at timestamptz default now(), updated_at timestamptz default now());
 create table if not exists settings    (id text primary key, data jsonb not null, created_at timestamptz default now(), updated_at timestamptz default now());
+create table if not exists posts       (id text primary key, data jsonb not null, created_at timestamptz default now(), updated_at timestamptz default now());
 create table if not exists admins      (email text primary key, created_at timestamptz default now());
 create sequence if not exists order_number start 1001;
 
@@ -31,6 +32,7 @@ alter table orders enable row level security;
 alter table customers enable row level security;
 alter table discounts enable row level security;
 alter table settings enable row level security;
+alter table posts enable row level security;
 alter table admins enable row level security;
 
 do $$ declare t text; begin
@@ -38,7 +40,7 @@ do $$ declare t text; begin
     execute format('drop policy if exists "public read" on %I', t);
     execute format('create policy "public read" on %I for select using (true)', t);
   end loop;
-  foreach t in array array['products','collections','settings','orders','customers','discounts'] loop
+  foreach t in array array['products','collections','settings','orders','customers','discounts','posts'] loop
     execute format('drop policy if exists "admin all" on %I', t);
     execute format('create policy "admin all" on %I for all to authenticated using (public.is_admin()) with check (public.is_admin())', t);
   end loop;
@@ -105,6 +107,7 @@ begin
     'source', case when is_pos then 'pos' else 'web' end, 'store', case when is_pos then store end,
     'method', case when is_pos then p_order->>'method' end, 'tendered', case when is_pos then coalesce((p_order->>'tendered')::int,0) else 0 end,
     'cashier', case when is_pos then p_order->>'cashier' else '' end,
+    'ref', coalesce(p_order->>'ref',''), 'campaign', coalesce(p_order->>'campaign',''),
     'log', jsonb_build_array(jsonb_build_object('t', now(), 'm', case when is_pos then 'Sold in store · ' || coalesce(store,'') || ' · ' || coalesce(p_order->>'method','') else 'Order placed' end))));
   email := lower(coalesce(p_order->'customer'->>'email',''));
   if email <> '' then
