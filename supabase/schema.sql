@@ -60,7 +60,7 @@ create or replace function public.place_order(p_order jsonb) returns jsonb langu
 declare
   it jsonb; items jsonb := '[]'::jsonb; prod jsonb; v jsonb; price int; sub int := 0; qty int;
   disc jsonb; off int := 0; ship int; s jsonb; num int; oid text; cust jsonb; email text; free_ship boolean := false;
-  is_pos boolean := (p_order->>'source') = 'pos' and public.is_admin(); store text := p_order->>'store'; vi int; skey text; tax int := 0;
+  is_pos boolean := (p_order->>'source') in ('pos','tiktok') and public.is_admin(); src text := coalesce(p_order->>'source','web'); store text := p_order->>'store'; vi int; skey text; tax int := 0;
 begin
   if jsonb_array_length(coalesce(p_order->'items','[]'::jsonb)) = 0 then raise exception 'Cart is empty'; end if;
   for it in select * from jsonb_array_elements(p_order->'items') loop
@@ -71,7 +71,7 @@ begin
     qty := greatest(1, least(99, coalesce((it->>'q')::int, 1)));
     if prod ? 'stock' then
       -- per-store inventory: POS takes from its own store, online takes from the store with the most
-      if is_pos and store is not null then skey := store;
+      if is_pos and store is not null and prod->'stock' ? store then skey := store;
       else select key into skey from jsonb_each(prod->'stock') order by coalesce((value->>vi)::int,0) desc limit 1; end if;
       if not is_pos and coalesce((prod->'stock'->skey->>vi)::int,0) < qty then raise exception '% is sold out in that option', prod->>'t'; end if;
       update products set data = jsonb_set(data, array['stock', skey, vi::text], to_jsonb(greatest(0, coalesce((data->'stock'->skey->>vi)::int,0) - qty)), true), updated_at = now() where id = it->>'h';
@@ -98,17 +98,18 @@ begin
   ship := case when free_ship or sub > coalesce((s->>'freeOver')::numeric,100)*100 then 0 else round(coalesce((s->>'shipFlat')::numeric,8)*100) end;
   end if;
   num := nextval('order_number');
-  oid := 'PS' || num;
+  oid := case when is_pos and src = 'tiktok' and coalesce(p_order->>'id','') like 'TT%' then p_order->>'id' else 'PS' || num end;
+  if exists (select 1 from orders where id = oid) then return jsonb_build_object('id', oid, 'number', num, 'duplicate', true); end if;
   insert into orders(id, data) values (oid, jsonb_build_object(
     'id', oid, 'number', num, 'date', now(), 'customer', p_order->'customer', 'items', items,
     'subtotal', sub, 'discount', off, 'discountCode', case when disc is null then '' else disc->>'code' end,
     'shipping', ship, 'tax', tax, 'total', sub - off + ship + tax, 'note', coalesce(p_order->>'note',''),
-    'status', 'open', 'payment', case when is_pos then 'paid' else 'pending' end, 'fulfillment', case when is_pos then 'fulfilled' else 'unfulfilled' end,
-    'source', case when is_pos then 'pos' else 'web' end, 'store', case when is_pos then store end,
+    'status', 'open', 'payment', case when is_pos then 'paid' else 'pending' end, 'fulfillment', case when is_pos and src = 'pos' then 'fulfilled' else 'unfulfilled' end,
+    'source', case when is_pos then src else 'web' end, 'store', case when is_pos then store end,
     'method', case when is_pos then p_order->>'method' end, 'tendered', case when is_pos then coalesce((p_order->>'tendered')::int,0) else 0 end,
     'cashier', case when is_pos then p_order->>'cashier' else '' end,
     'ref', coalesce(p_order->>'ref',''), 'campaign', coalesce(p_order->>'campaign',''),
-    'log', jsonb_build_array(jsonb_build_object('t', now(), 'm', case when is_pos then 'Sold in store · ' || coalesce(store,'') || ' · ' || coalesce(p_order->>'method','') else 'Order placed' end))));
+    'log', jsonb_build_array(jsonb_build_object('t', now(), 'm', case when is_pos and src = 'tiktok' then 'Imported from TikTok Shop' when is_pos then 'Sold in store · ' || coalesce(store,'') || ' · ' || coalesce(p_order->>'method','') else 'Order placed' end))));
   email := lower(coalesce(p_order->'customer'->>'email',''));
   if email <> '' then
     select data into cust from customers where id = email;
