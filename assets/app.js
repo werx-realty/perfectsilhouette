@@ -1,10 +1,12 @@
 /* Perfect Silhouette storefront — front-end cart & checkout.
    Backend hook: replace submitOrder() with a call to your own API when the backend is ready. */
 (function(){
-const P=window.PS_PRODUCTS||[];
-const BY={};P.forEach(p=>BY[p.h]=p);
+let P=window.PS_PRODUCTS||[];
+let BY={};P.forEach(p=>BY[p.h]=p);
+let COLLS=window.PS_COLLECTIONS||[];
+let SET={shipFlat:8,freeOver:100};
 const money=c=>'$'+(c/100).toFixed(2);
-const IMG=(u,w)=>{if(!u)return'';let s=u.startsWith('F/')?'https://cdn.shopify.com/s/files/1/0546/0964/1651/files/'+u.slice(2):'https://cdn.shopify.com/s/files/'+u;return s+(w?'?width='+w:'')};
+const IMG=(u,w)=>{if(!u)return'';if(/^(https?:|data:)/.test(u))return u;let s=u.startsWith('F/')?'https://cdn.shopify.com/s/files/1/0546/0964/1651/files/'+u.slice(2):'https://cdn.shopify.com/s/files/'+u;return s+(w?'?width='+w:'')};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cents=v=>Math.round(parseFloat(v||0)*100);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -12,7 +14,7 @@ const getCart=()=>store.get('ps_cart',[]);
 const setCart=c=>{store.set('ps_cart',c);updateCount()};
 function updateCount(){const n=getCart().reduce((a,i)=>a+i.q,0);document.querySelectorAll('.ps-cart-link span').forEach(s=>s.textContent='('+n+')')}
 const subtotal=c=>c.reduce((a,i)=>a+i.p*i.q,0);
-const shipping=s=>s===0?0:(s>10000?0:800);
+const shipping=s=>s===0?0:(s>SET.freeOver*100?0:Math.round(SET.shipFlat*100));
 window.PS={money,IMG,getCart,setCart};
 
 function addToCart(h,vi,q){const p=BY[h],v=p.v[vi];const c=getCart();const key=h+'|'+vi;const ex=c.find(i=>i.k===key);
@@ -25,6 +27,21 @@ function openDrawer(){let d=document.querySelector('.ps-drawer');if(!d){document
  const c=getCart();d.querySelector('.ps-drawer-items').innerHTML=c.map(i=>`<div class="ps-line-item"><img src="${IMG(i.img,200)}" alt=""><div><b>${esc(i.t)}</b><br>${esc(i.o)}<br>Qty ${i.q} · ${money(i.p*i.q)}</div></div>`).join('');
  d.querySelector('.ps-drawer-sum').innerHTML=`<p style="font-size:13px"><b>Subtotal: ${money(subtotal(c))}</b></p>`;
  d.classList.add('open');document.querySelector('.ps-drawer-bg').classList.add('open');}
+
+/* product page markup (same as the static pages) */
+function productHTML(p){const v0=p.v.find(v=>v[5])||p.v[0];const pr=cents(v0[3]),cp=cents(v0[4]);const imgs=p.i||[];
+ const thumbs=imgs.length>1?imgs.map((u,k)=>`<button type="button" class="${k?'':'on'}" data-src="${IMG(u,1200)}" aria-label="Image ${k+1}"><img loading="lazy" src="${IMG(u,200)}" alt=""></button>`).join(''):'';
+ const opts=(p.o.length===1&&p.o[0][0]==='Title')?'':p.o.map((o,k)=>`<div><label for="opt${k}">${esc(o[0])}</label><select id="opt${k}">${[...new Set(o[1])].map(x=>`<option>${esc(x)}</option>`).join('')}</select></div>`).join('');
+ const rel=[];COLLS.filter(c=>(c.products||[]).includes(p.h)).forEach(c=>c.products.forEach(h=>{if(h!==p.h&&!rel.includes(h)&&BY[h])rel.push(h)}));
+ return `<nav class="ps-crumbs"><a href="/">Home</a> &nbsp;›&nbsp; ${esc(p.t)}</nav><div class="ps-product" data-product="${p.h}"><div class="ps-gallery"><div class="ps-thumbs">${thumbs}</div><div class="ps-main-img"><img src="${IMG(imgs[0],1200)}" alt="${esc(p.t)}"><button type="button" class="ps-fit-btn">Fit</button></div></div>
+ <div class="ps-info"><h1>${esc(p.t)}</h1><p class="ps-price">${money(pr)}${cp>pr?` <s>${money(cp)}</s>`:''}</p><div class="ps-opts">${opts}</div><a class="ps-sg-link" href="/pages/guia-de-tallas">Size guide</a>
+ <div class="ps-buy"><div class="ps-qty"><button type="button" class="ps-minus" aria-label="Decrease">−</button><input value="1" inputmode="numeric" aria-label="Quantity"><button type="button" class="ps-plus" aria-label="Increase">+</button></div><button type="button" class="ps-add">Add to bag</button></div>
+ <div class="ps-note"><p>Questions about sizing? Check the garment guide before you order.</p><p><a href="/pages/guia-de-tallas">Size guide</a> · <a href="/pages/contactanos">Contact us</a></p><p>U.S. shipping: $${SET.shipFlat} on orders of $${SET.freeOver} or less; free over $${SET.freeOver}. Eligible returns within 30 days of purchase receive store credit only. No monetary refunds. <a href="/pages/politica-de-cambios-y-envios">See the full conditions.</a></p></div>
+ <button type="button" class="ps-wish">♡ Add To Wishlist</button><div class="ps-details"><h2>Product details</h2>${p.desc||''}</div></div></div>${rel.length?`<section class="ps-related"><h2>You may also like</h2><div class="ps-grid">${rel.slice(0,4).map(h=>card(BY[h])).join('')}</div></section>`:''}`;}
+function renderLiveProduct(){const dyn=document.querySelector('[data-dynamic-product]');const st=document.querySelector('[data-product]');
+ const h=dyn?decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()):st&&st.dataset.product;if(!h)return;const p=BY[h];
+ const box=dyn||st.closest('.ps-page');if(!p){if(dyn)dyn.innerHTML='<p class="ps-empty">This product is not available. <a href="/collections/all">Shop all</a></p>';return}
+ box.innerHTML=productHTML(p);document.title=p.t+' – Perfect Silhouette';}
 
 /* product page */
 function initProduct(){const root=document.querySelector('[data-product]');if(!root)return;const p=BY[root.dataset.product];if(!p)return;
@@ -50,7 +67,7 @@ window.PS.card=card;
 
 /* collection page: sort / in-stock / view filters */
 function initCollection(){const g=document.querySelector('[data-collection]');if(!g)return;
- let list=JSON.parse(g.dataset.collection).map(h=>BY[h]).filter(Boolean);const order=list.slice();
+ const ch=location.pathname.split('/').pop();const lc=COLLS.find(c=>c.h===ch);let list=(ch==='all'?P.map(p=>p.h):lc?lc.products:JSON.parse(g.dataset.collection)).map(h=>BY[h]).filter(Boolean);const order=list.slice();
  const view=new URLSearchParams(location.search).get('view');
  const VIEWS={bodysuits:[/bodysuit|body/i,'Shapewear bodysuits'],shorts:[/short/i,'Shorts'],vests:[/vest|waist trainer|cinturilla|chaleco/i,'Shaping Vests & Waist Trainers']};
  if(view&&VIEWS[view]){list=P.filter(p=>VIEWS[view][0].test(p.t+' '+p.ty));const h=document.querySelector('.ps-coll-hero h1');if(h)h.textContent=VIEWS[view][1];document.title=VIEWS[view][1]+' – Perfect Silhouette';}
@@ -79,18 +96,21 @@ function initCart(){const el=document.querySelector('[data-cart]');if(!el)return
  render();}
 
 /* checkout */
-async function submitOrder(order){/* BACKEND: POST order to your API here, e.g. await fetch('/api/orders',{method:'POST',body:JSON.stringify(order)}) */
- const all=store.get('ps_orders',[]);all.push(order);store.set('ps_orders',all);return {ok:true,id:order.id};}
+async function submitOrder(order){const r=await window.PSDB.createOrder(order);return {ok:true,id:r.number||r.id};}
 function initCheckout(){const el=document.querySelector('[data-checkout]');if(!el)return;const c=getCart();
  if(!c.length){el.innerHTML='<p class="ps-empty" style="grid-column:1/-1">Your bag is empty. <a href="/collections/all">Continue shopping</a></p>';return}
- const s=subtotal(c),sh=shipping(s);
- el.querySelector('aside').innerHTML=c.map(i=>`<div class="ps-line-item"><img src="${IMG(i.img,150)}" alt=""><div style="flex:1">${esc(i.t)}<br><small>${esc(i.o)} × ${i.q}</small></div><b>${money(i.p*i.q)}</b></div>`).join('')+`<div class="ps-cart-sum" style="width:auto"><div><span>Subtotal</span><span>${money(s)}</span></div><div><span>Shipping</span><span>${sh?money(sh):'Free'}</span></div><div class="tot"><span>Total</span><span>USD ${money(s+sh)}</span></div></div>`;
+ const s=subtotal(c);let disc=null;
+ const draw=()=>{const off=disc?disc.off:0,sh=disc&&disc.freeShip?0:shipping(s);el.querySelector('aside').innerHTML=c.map(i=>`<div class="ps-line-item"><img src="${IMG(i.img,150)}" alt=""><div style="flex:1">${esc(i.t)}<br><small>${esc(i.o)} × ${i.q}</small></div><b>${money(i.p*i.q)}</b></div>`).join('')+`<div class="ps-cart-sum" style="width:auto"><div><span>Subtotal</span><span>${money(s)}</span></div>${disc?`<div><span>Discount (${esc(disc.code)})</span><span>−${money(off)}</span></div>`:''}<div><span>Shipping</span><span>${sh?money(sh):'Free'}</span></div><div class="tot"><span>Total</span><span>USD ${money(s-off+sh)}</span></div></div>`;return {off,sh}};let T=draw();
+ const ap=el.querySelector('#ApplyDiscount');if(ap)ap.onclick=async()=>{const r=await window.PSDB.checkDiscount(el.querySelector('#DiscountCode').value,s);const m=el.querySelector('#DiscountMsg');if(!r||r.error){disc=null;m.textContent=r?r.error:'';}else{disc=r;m.textContent=r.label+' applied';}T=draw();};
  const f=el.querySelector('form');f.onsubmit=async e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(f));const id='PS'+Date.now().toString().slice(-8);
-  const order={id,date:new Date().toISOString(),customer:fd,items:c,subtotal:s,shipping:sh,total:s+sh,note:store.get('ps_note',''),status:'pending'};
+  const order={id,date:new Date().toISOString(),customer:fd,items:c,subtotal:s,discount:T.off,discountCode:disc?disc.code:'',shipping:T.sh,total:s-T.off+T.sh,note:store.get('ps_note',''),status:'open',payment:'pending',fulfillment:'unfulfilled',source:'web',log:[{t:new Date().toISOString(),m:'Order placed'}]};
   const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Placing order…';
-  const r=await submitOrder(order);if(r.ok){setCart([]);store.set('ps_note','');el.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px 0"><h1>Thank you, ${esc(fd.first||'')}!</h1><p>Your order <b>#${r.id}</b> has been received. We will contact you at ${esc(fd.email)} to confirm payment and shipping.</p><p><a class="ps-button" href="/">Back to the store</a></p></div>`;scrollTo(0,0)}};}
+  let r;try{r=await submitOrder(order)}catch(err){btn.disabled=false;btn.textContent='Place order';alert('Could not place order: '+err.message);return}if(r.ok){setCart([]);store.set('ps_note','');el.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px 0"><h1>Thank you, ${esc(fd.first||'')}!</h1><p>Your order <b>#${r.id}</b> has been received. We will contact you at ${esc(fd.email)} to confirm payment and shipping.</p><p><a class="ps-button" href="/">Back to the store</a></p></div>`;scrollTo(0,0)}};}
 
-document.addEventListener('DOMContentLoaded',()=>{updateCount();initProduct();initCollection();initSearch();initCart();initCheckout();
+async function loadLive(){if(!window.PSDB)return;try{const [ps,cs,st]=await Promise.all([PSDB.listProducts(),PSDB.listCollections(),PSDB.getSettings()]);
+ if(ps&&ps.length){P=ps.filter(p=>p.status!=='draft');BY={};P.forEach(p=>BY[p.h]=p);}if(cs&&cs.length)COLLS=cs;if(st)SET=st;
+ if(st&&st.announcement)document.querySelectorAll('.ps-announcement').forEach(a=>a.textContent=st.announcement);}catch(e){console.warn('Live data unavailable',e)}}
+document.addEventListener('DOMContentLoaded',async()=>{updateCount();await loadLive();renderLiveProduct();initProduct();initCollection();initSearch();initCart();initCheckout();
  document.querySelectorAll('.ps-language button[lang="es"]').forEach(b=>b.onclick=e=>{e.preventDefault();const t=document.querySelector('.ps-toast')||document.body.appendChild(Object.assign(document.createElement('div'),{className:'ps-toast'}));t.textContent='Español — coming soon';t.style.display='block';setTimeout(()=>t.style.display='none',2200)});
 });
 })();

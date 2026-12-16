@@ -1,6 +1,16 @@
 {
  "cleanUrls": true,
  "trailingSlash": false,
+ "rewrites": [
+  {
+   "source": "/products/:h",
+   "destination": "/product"
+  },
+  {
+   "source": "/admin/:path*",
+   "destination": "/admin/index.html"
+  }
+ ],
  "redirects": [
   {
    "source": "/es/:path*",

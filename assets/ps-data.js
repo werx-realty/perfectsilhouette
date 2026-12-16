@@ -1,0 +1,77 @@
+/* Perfect Silhouette data layer — shared by the storefront and /admin.
+   Works in two modes:
+   - "local": everything saved in this browser (preview until the database is connected)
+   - "supabase": set window.PS_CONFIG = {url, key} in /assets/config.js and everything goes to the database. */
+(function(){
+const CFG = window.PS_CONFIG || {};
+const LIVE = !!(CFG.url && CFG.key);
+const LKEY = 'psdb_v1';
+let sb = null;
+async function client(){ if(sb) return sb; if(!window.supabase){ await new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=r;s.onerror=j;document.head.appendChild(s)}) } sb = window.supabase.createClient(CFG.url, CFG.key); return sb; }
+
+const DEFAULT_SETTINGS = {name:'Perfect Silhouette', email:'info@perfect-silhouette.com', phone:'661-404-7417', shipFlat:8, freeOver:100, currency:'USD', announcement:'Free shipping on orders over $100.'};
+
+/* ---------- local store ---------- */
+function seed(){
+  const P = (window.PS_PRODUCTS||[]).map(p=>({...p, status:'active', desc:(window.PS_DESC||{})[p.h]||''}));
+  const C = (window.PS_COLLECTIONS||[]).map(c=>({h:c.h, t:c.t, products:c.products||[]}));
+  return {products:P, collections:C, orders:[], customers:[], discounts:[], settings:DEFAULT_SETTINGS};
+}
+function load(){ try{ const d=JSON.parse(localStorage.getItem(LKEY)); if(d&&d.products) return d; }catch(e){} const d=seed(); save(d); return d; }
+function save(d){ try{ localStorage.setItem(LKEY, JSON.stringify(d)); }catch(e){ alert('Browser storage is full. Connect the database to save more.'); } }
+const up = (arr,key,obj)=>{ const i=arr.findIndex(x=>x[key]===obj[key]); if(i>=0) arr[i]=obj; else arr.unshift(obj); };
+
+/* ---------- supabase helpers (rows are {id, data jsonb}) ---------- */
+async function sbList(table, order){ const c=await client(); let q=c.from(table).select('data'); if(order) q=q.order(order,{ascending:false}); const {data,error}=await q; if(error) throw error; return data.map(r=>r.data); }
+async function sbSave(table, id, obj){ const c=await client(); const {error}=await c.from(table).upsert({id, data:obj, updated_at:new Date().toISOString()}); if(error) throw error; return obj; }
+async function sbDel(table, id){ const c=await client(); const {error}=await c.from(table).delete().eq('id',id); if(error) throw error; }
+
+const db = {
+  live: LIVE,
+  async listProducts(){ return LIVE ? sbList('products') : load().products; },
+  async saveProduct(p){ if(LIVE) return sbSave('products',p.h,p); const d=load(); up(d.products,'h',p); save(d); return p; },
+  async deleteProduct(h){ if(LIVE) return sbDel('products',h); const d=load(); d.products=d.products.filter(x=>x.h!==h); save(d); },
+  async listCollections(){ return LIVE ? sbList('collections') : load().collections; },
+  async saveCollection(c){ if(LIVE) return sbSave('collections',c.h,c); const d=load(); up(d.collections,'h',c); save(d); return c; },
+  async deleteCollection(h){ if(LIVE) return sbDel('collections',h); const d=load(); d.collections=d.collections.filter(x=>x.h!==h); save(d); },
+  async listOrders(){ return LIVE ? sbList('orders','created_at') : load().orders; },
+  async saveOrder(o){ if(LIVE) return sbSave('orders',o.id,o); const d=load(); up(d.orders,'id',o); save(d); return o; },
+  async listCustomers(){ return LIVE ? sbList('customers') : load().customers; },
+  async saveCustomer(c){ if(LIVE) return sbSave('customers',c.email,c); const d=load(); up(d.customers,'email',c); save(d); return c; },
+  async listDiscounts(){ return LIVE ? sbList('discounts') : load().discounts; },
+  async saveDiscount(x){ if(LIVE) return sbSave('discounts',x.code,x); const d=load(); up(d.discounts,'code',x); save(d); return x; },
+  async deleteDiscount(code){ if(LIVE) return sbDel('discounts',code); const d=load(); d.discounts=d.discounts.filter(x=>x.code!==code); save(d); },
+  async getSettings(){ if(LIVE){ const c=await client(); const {data}=await c.from('settings').select('data').eq('id','store').maybeSingle(); return {...DEFAULT_SETTINGS,...(data&&data.data||{})}; } return {...DEFAULT_SETTINGS,...load().settings}; },
+  async saveSettings(s){ if(LIVE) return sbSave('settings','store',s); const d=load(); d.settings=s; save(d); return s; },
+
+  /* discount check used at checkout */
+  async checkDiscount(code, subtotalCents){
+    code=(code||'').trim().toUpperCase(); if(!code) return null;
+    let list; if(LIVE){ const c=await client(); const {data,error}=await c.rpc('check_discount',{p_code:code}); if(error||!data) return {error:'Code not found'}; list=[data]; } else list=await db.listDiscounts();
+    const x=list.find(d=>d.code===code); if(!x||!x.active) return {error:'Code not found'};
+    if(x.ends && new Date(x.ends)<new Date()) return {error:'This code has expired'};
+    if(x.min && subtotalCents < x.min*100) return {error:`Minimum order $${x.min}`};
+    const off = x.type==='percent' ? Math.round(subtotalCents*x.value/100) : x.type==='shipping' ? 0 : Math.min(subtotalCents, Math.round(x.value*100));
+    return {code, off, freeShip:x.type==='shipping', label:x.type==='percent'?x.value+'% off':x.type==='shipping'?'Free shipping':'$'+x.value+' off'};
+  },
+  /* place an order from the storefront */
+  async createOrder(order){
+    if(LIVE){ const c=await client(); const {data,error}=await c.rpc('place_order',{p_order:order}); if(error) throw error; return data; }
+    const d=load(); order.number = 1001 + d.orders.length; d.orders.unshift(order);
+    const em=(order.customer.email||'').toLowerCase(); const cu=d.customers.find(c=>c.email===em)||{email:em, first:order.customer.first, last:order.customer.last, phone:order.customer.phone, created:order.date, notes:''};
+    cu.address=[order.customer.address1,order.customer.city,order.customer.state,order.customer.zip].filter(Boolean).join(', ');
+    up(d.customers,'email',cu); save(d); return {id:order.id, number:order.number};
+  },
+  /* admin auth */
+  async signIn(email,pw){ if(!LIVE) return {ok:true,local:true}; const c=await client(); const {error}=await c.auth.signInWithPassword({email,password:pw}); if(error) return {error:error.message}; return {ok:true}; },
+  async signUp(email,pw){ const c=await client(); const {error}=await c.auth.signUp({email,password:pw}); return error?{error:error.message}:{ok:true}; },
+  async session(){ if(!LIVE) return {local:true}; const c=await client(); const {data}=await c.auth.getSession(); return data.session; },
+  async signOut(){ if(LIVE){ const c=await client(); await c.auth.signOut(); } },
+  async uploadImage(file){
+    if(LIVE){ const c=await client(); const path=Date.now()+'-'+file.name.replace(/[^\w.-]/g,''); const {error}=await c.storage.from('products').upload(path,file); if(error) throw error; return c.storage.from('products').getPublicUrl(path).data.publicUrl; }
+    return await new Promise(r=>{ const img=new Image(); img.onload=()=>{ const s=Math.min(1,1000/img.width); const cv=document.createElement('canvas'); cv.width=img.width*s; cv.height=img.height*s; cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); r(cv.toDataURL('image/jpeg',.8)); }; img.src=URL.createObjectURL(file); });
+  },
+  resetLocal(){ localStorage.removeItem(LKEY); }
+};
+window.PSDB = db;
+})();

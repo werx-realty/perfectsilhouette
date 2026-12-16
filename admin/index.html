@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin – Perfect Silhouette</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="https://cdn.shopify.com/s/files/1/0546/0964/1651/files/logo-perfect-silhouette-170.png?width=64">
+<style>
+:root{--bg:#f1f1f1;--panel:#fff;--side:#ebebeb;--text:#303030;--muted:#616161;--line:#e3e3e3;--accent:#2563eb;--accent-text:#fff;--top:#1a1a1a;--work:#f1f1f1;--hover:#f6f6f6;--chip:#e3e3e3}
+[data-theme=darker]{--bg:#0b0b0c;--panel:#17171a;--side:#111113;--text:#e6e6e6;--muted:#9a9aa0;--line:#2a2a2e;--top:#000;--hover:#1f1f23;--chip:#2a2a2e}
+[data-theme=dark]{--bg:#1c1c1f;--panel:#26262a;--side:#202024;--text:#ececec;--muted:#a1a1a6;--line:#36363b;--top:#111;--hover:#2e2e33;--chip:#36363b}
+[data-theme=grey]{--bg:#d9dadc;--panel:#eceded;--side:#cfd0d3;--text:#222;--muted:#555;--line:#c3c4c7;--top:#3a3b3e;--hover:#e2e3e5;--chip:#c9cacd}
+*{box-sizing:border-box}body{margin:0;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--bg)}
+a{color:var(--accent);text-decoration:none}button{font:inherit;cursor:pointer}
+.top{height:56px;background:var(--top);color:#fff;display:flex;align-items:center;gap:16px;padding:0 16px;position:sticky;top:0;z-index:20}
+.top .brand{font-weight:700;font-size:15px;white-space:nowrap}.top input{flex:1;max-width:520px;margin:0 auto;background:#303030;border:1px solid #444;color:#fff;border-radius:8px;padding:8px 12px}
+.top .me{display:flex;gap:10px;align-items:center;font-size:12px}.top .me button{background:#303030;color:#fff;border:0;border-radius:8px;padding:6px 10px}
+.wrap{display:flex;min-height:calc(100vh - 56px)}
+nav.side{width:230px;background:var(--side);padding:12px 8px;flex:none;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto}
+nav.side a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;color:var(--text);font-weight:500;margin-bottom:2px}
+nav.side a:hover{background:var(--hover)}nav.side a.on{background:var(--panel);font-weight:700}
+nav.side .ic{width:18px;text-align:center;opacity:.75}nav.side .sep{border-top:1px solid var(--line);margin:10px 6px}
+nav.side .badge{margin-left:auto;background:var(--chip);border-radius:10px;padding:0 7px;font-size:11px}
+main{flex:1;padding:24px 28px 80px;background:var(--work);min-width:0}
+.page{max-width:1100px;margin:0 auto}.page.narrow{max-width:900px}
+h1{font-size:20px;margin:0}.hd{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}.hd .sp{flex:1}
+.card{background:var(--panel);border-radius:12px;box-shadow:0 1px 0 rgba(0,0,0,.07),0 0 0 1px var(--line);padding:16px;margin-bottom:16px}
+.card h2{font-size:14px;margin:0 0 12px}
+.btn{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 12px;font-weight:600;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}.btn.dang{color:#c4290f}.btn.sm{padding:4px 9px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:default}
+table{width:100%;border-collapse:collapse}th{font-size:12px;color:var(--muted);text-align:left;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--hover)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}tr.row:hover td{background:var(--hover);cursor:pointer}
+.tbl{padding:0;overflow:hidden}.tbl .tools{display:flex;gap:8px;padding:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs{display:flex;gap:4px;padding:8px 10px 0;border-bottom:1px solid var(--line)}.tabs button{background:none;border:0;padding:6px 10px;border-radius:8px 8px 0 0;color:var(--muted);font-weight:600}.tabs button.on{background:var(--hover);color:var(--text)}
+input,select,textarea{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+label{display:block;font-size:12px;font-weight:600;margin:0 0 4px;color:var(--text)}.f{margin-bottom:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+.pill{display:inline-block;border-radius:10px;padding:1px 9px;font-size:11.5px;font-weight:600;background:var(--chip);color:var(--text)}
+.pill.ok{background:#dbeafe;color:#1e40af}.pill.warn{background:#ffe8b0;color:#6b4b00}.pill.off{background:#fde2dd;color:#8e1f0b}.pill.mut{background:var(--chip);color:var(--muted)}
+.thumb{width:40px;height:40px;border-radius:8px;object-fit:cover;background:var(--hover);border:1px solid var(--line);vertical-align:middle}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{background:var(--panel);border-radius:12px;padding:14px 16px;box-shadow:0 0 0 1px var(--line)}.stat small{color:var(--muted);font-weight:600}.stat b{display:block;font-size:22px;margin-top:4px}
+.muted{color:var(--muted)}.right{text-align:right}.flex{display:flex;gap:8px;align-items:center}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.media .m{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:3/4;background:var(--hover)}
+.media .m img{width:100%;height:100%;object-fit:cover}.media .m.fit img{object-fit:contain}
+.media .m .acts{position:absolute;left:4px;right:4px;bottom:4px;display:flex;gap:4px;justify-content:center}.media .m .acts button{background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:6px;font-size:11px;padding:3px 6px}
+.media .m .first{position:absolute;top:4px;left:4px;background:var(--accent);color:#fff;font-size:10px;border-radius:6px;padding:1px 6px}
+.media .add{border:1.5px dashed var(--line);border-radius:10px;aspect-ratio:3/4;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:6px}
+.vt td{padding:6px}.vt input{padding:6px 8px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:10px 16px;border-radius:10px;z-index:99;display:none}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:50;display:none;align-items:flex-start;justify-content:center;padding:60px 16px;overflow:auto}.drawer.on{display:flex}.drawer .card{width:100%;max-width:560px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:160px;padding-top:10px}.chart div{flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px;position:relative}.chart div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;font-size:11px;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.banner{background:#fff4d6;color:#5c4400;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:12.5px}
+.themes{display:flex;gap:10px;flex-wrap:wrap}.themes button{border:2px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--panel);color:var(--text)}.themes button.on{border-color:var(--accent)}
+.sw{width:34px;height:34px;border-radius:8px;border:2px solid var(--line)}.sw.on{border-color:var(--accent)}
+.login{max-width:380px;margin:12vh auto;padding:28px}.login img{height:70px;display:block;margin:0 auto 14px}
+.timeline div{border-left:2px solid var(--line);padding:0 0 12px 12px;position:relative}.timeline div::before{content:"";position:absolute;left:-6px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+@media(max-width:900px){nav.side{position:fixed;left:-240px;z-index:30;transition:left .2s}nav.side.open{left:0}.cols,.stats,.grid3{grid-template-columns:1fr}.menu-btn{display:inline-block!important}main{padding:16px}}
+.menu-btn{display:none;background:#303030;color:#fff;border:0;border-radius:8px;padding:6px 10px}
+</style></head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<div class="drawer" id="drawer"><div class="card" id="drawerBody"></div></div>
+<script src="/assets/config.js"></script>
+<script src="/assets/products.js"></script>
+<script src="/assets/ps-data.js"></script>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=c=>'$'+((c||0)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const cents=v=>Math.round(parseFloat(v||0)*100);
+const IMG=(u,w)=>!u?'':/^(https?:|data:)/.test(u)?u:(u.startsWith('F/')?'https://cdn.shopify.com/s/files/1/0546/0964/1651/files/'+u.slice(2):'https://cdn.shopify.com/s/files/'+u)+(w?'?width='+w:'');
+const slug=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const fmtDate=d=>d?new Date(d).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
+function drawer(html){$('#drawerBody').innerHTML=html;$('#drawer').classList.add('on')}
+function closeDrawer(){$('#drawer').classList.remove('on')}
+$('#drawer').onclick=e=>{if(e.target.id==='drawer')closeDrawer()};
+
+/* theme */
+const UI=JSON.parse(localStorage.getItem('ps_admin_ui')||'{}');
+function applyTheme(){document.documentElement.dataset.theme=UI.theme||'white';document.documentElement.style.setProperty('--work',UI.work||'var(--bg)')}
+applyTheme();
+
+let S={products:[],collections:[],orders:[],customers:[],discounts:[],settings:{}};
+async function loadAll(){const [p,c,o,cu,d,s]=await Promise.all([PSDB.listProducts(),PSDB.listCollections(),PSDB.listOrders(),PSDB.listCustomers(),PSDB.listDiscounts(),PSDB.getSettings()]);
+ S={products:p,collections:c,orders:o.sort((a,b)=>(b.date||'').localeCompare(a.date||'')),customers:cu,discounts:d,settings:s};}
+
+const NAV=[['home','⌂','Home'],['orders','▤','Orders'],['products','◈','Products'],['collections','▦','Collections'],['customers','☺','Customers'],['discounts','%','Discounts'],['analytics','▮','Analytics'],['sep'],['settings','⚙','Settings']];
+function shell(route,body){
+ const unf=S.orders.filter(o=>o.status!=='cancelled'&&o.fulfillment!=='fulfilled').length;
+ app.innerHTML=`<div class="top"><button class="menu-btn" onclick="$('nav.side').classList.toggle('open')">☰</button><span class="brand">Perfect Silhouette</span><input id="gsearch" placeholder="Search products, orders, customers" value=""><div class="me"><a href="/" target="_blank" style="color:#fff">View store ↗</a><button onclick="logout()">Log out</button></div></div>
+ <div class="wrap"><nav class="side">${NAV.map(n=>n[0]==='sep'?'<div class="sep"></div>':`<a href="#/${n[0]}" class="${route===n[0]?'on':''}"><span class="ic">${n[1]}</span>${n[2]}${n[0]==='orders'&&unf?`<span class="badge">${unf}</span>`:''}</a>`).join('')}</nav><main><div class="page">${PSDB.live?'':'<div class="banner"><b>Preview mode:</b> data is saved in this browser only. It moves to the database automatically once it is connected.</div>'}${body}</div></main></div>`;
+ $('#gsearch').onkeydown=e=>{if(e.key==='Enter'){location.hash='#/search/'+encodeURIComponent(e.target.value)}};
+}
+async function logout(){await PSDB.signOut();location.reload()}
+
+/* ---------- pages ---------- */
+const orderTotal=o=>o.total||0;
+const payPill=o=>o.status==='cancelled'?'<span class="pill off">Cancelled</span>':o.payment==='paid'?'<span class="pill mut">Paid</span>':'<span class="pill warn">Payment pending</span>';
+const fulPill=o=>o.fulfillment==='fulfilled'?'<span class="pill mut">Fulfilled</span>':'<span class="pill warn">Unfulfilled</span>';
+const pStock=p=>p.v.filter(v=>v[5]).length;
+
+function pageHome(){
+ const now=Date.now(),day=864e5,last30=S.orders.filter(o=>o.status!=='cancelled'&&now-new Date(o.date)<30*day);
+ const sales=last30.reduce((a,o)=>a+orderTotal(o),0),today=S.orders.filter(o=>o.status!=='cancelled'&&new Date(o.date).toDateString()===new Date().toDateString());
+ const out=S.products.filter(p=>p.status!=='draft'&&!p.v.some(v=>v[5]));
+ shell('home',`<div class="hd"><h1>Home</h1></div>
+ <div class="stats"><div class="stat"><small>Sales today</small><b>${money(today.reduce((a,o)=>a+orderTotal(o),0))}</b></div><div class="stat"><small>Sales · last 30 days</small><b>${money(sales)}</b></div><div class="stat"><small>Orders · last 30 days</small><b>${last30.length}</b></div><div class="stat"><small>Average order value</small><b>${money(last30.length?sales/last30.length:0)}</b></div></div>
+ <div class="cols"><div class="card tbl"><div class="tools"><b>Recent orders</b><span class="sp" style="flex:1"></span><a href="#/orders">View all</a></div>${orderTable(S.orders.slice(0,8))}</div>
+ <div><div class="card"><h2>Things to do</h2><p><a href="#/orders/unfulfilled">${S.orders.filter(o=>o.status!=='cancelled'&&o.fulfillment!=='fulfilled').length} orders to fulfill</a></p><p><a href="#/orders/unpaid">${S.orders.filter(o=>o.status!=='cancelled'&&o.payment!=='paid').length} orders with payment pending</a></p><p><a href="#/products/soldout">${out.length} products sold out</a></p></div>
+ <div class="card"><h2>Store</h2><p class="muted">${S.products.length} products · ${S.collections.length} collections · ${S.customers.length} customers</p><a class="btn" href="#/products/new">Add product</a></div></div></div>`);}
+
+function orderTable(list){ if(!list.length) return '<p class="muted" style="padding:16px">No orders yet. Orders from the store checkout show up here.</p>';
+ return `<table><thead><tr><th>Order</th><th>Date</th><th>Customer</th><th class="right">Total</th><th>Payment</th><th>Fulfillment</th><th>Items</th></tr></thead><tbody>${list.map(o=>`<tr class="row" onclick="location.hash='#/order/${o.id}'"><td><b>#${o.number||o.id}</b></td><td>${fmtDate(o.date)}</td><td>${esc((o.customer.first||'')+' '+(o.customer.last||''))}</td><td class="right">${money(orderTotal(o))}</td><td>${payPill(o)}</td><td>${fulPill(o)}</td><td>${o.items.reduce((a,i)=>a+i.q,0)}</td></tr>`).join('')}</tbody></table>`;}
+
+function pageOrders(f){ f=f||'all';
+ const F={all:o=>true,unfulfilled:o=>o.status!=='cancelled'&&o.fulfillment!=='fulfilled',unpaid:o=>o.status!=='cancelled'&&o.payment!=='paid',cancelled:o=>o.status==='cancelled'};
+ const list=S.orders.filter(F[f]||F.all);
+ shell('orders',`<div class="hd"><h1>Orders</h1><span class="sp"></span><button class="btn" onclick="exportOrders()">Export CSV</button><button class="btn pri" onclick="location.hash='#/order-new'">Create order</button></div>
+ <div class="card tbl"><div class="tabs">${['all','unfulfilled','unpaid','cancelled'].map(t=>`<button class="${f===t?'on':''}" onclick="location.hash='#/orders/${t}'">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>${orderTable(list)}</div>`);}
+function exportOrders(){const rows=[['Order','Date','Name','Email','Phone','Address','City','State','Zip','Items','Subtotal','Discount','Shipping','Total','Payment','Fulfillment']].concat(S.orders.map(o=>['#'+(o.number||o.id),o.date,(o.customer.first||'')+' '+(o.customer.last||''),o.customer.email,o.customer.phone,o.customer.address1,o.customer.city,o.customer.state,o.customer.zip,o.items.map(i=>i.q+'x '+i.t+' ('+i.o+')').join('; '),(o.subtotal/100).toFixed(2),((o.discount||0)/100).toFixed(2),(o.shipping/100).toFixed(2),(o.total/100).toFixed(2),o.payment||'pending',o.fulfillment||'unfulfilled']));
+ const csv=rows.map(r=>r.map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='orders.csv';a.click();}
+
+function pageOrder(id){const o=S.orders.find(x=>String(x.id)===String(id));if(!o)return shell('orders','<p>Order not found.</p>');
+ const c=o.customer; o.log=o.log||[{t:o.date,m:'Order placed'}];
+ shell('orders',`<div class="hd"><a class="btn sm" href="#/orders">←</a><h1>#${o.number||o.id}</h1>${payPill(o)} ${fulPill(o)}<span class="sp"></span><span class="muted">${fmtDate(o.date)}</span></div>
+ <div class="cols"><div>
+ <div class="card"><h2>${o.fulfillment==='fulfilled'?'Fulfilled':'Unfulfilled'} (${o.items.reduce((a,i)=>a+i.q,0)})</h2><table>${o.items.map(i=>`<tr><td style="width:52px"><img class="thumb" src="${IMG(i.img,120)}"></td><td><a href="#/product/${i.h}">${esc(i.t)}</a><br><span class="muted">${esc(i.o)}</span></td><td>${money(i.p)} × ${i.q}</td><td class="right">${money(i.p*i.q)}</td></tr>`).join('')}</table>
+ ${o.tracking?`<p>Tracking: <b>${esc(o.carrier||'')} ${esc(o.tracking)}</b></p>`:''}
+ <div class="flex" style="justify-content:flex-end;margin-top:12px">${o.status!=='cancelled'?(o.fulfillment==='fulfilled'?`<button class="btn" onclick="setOrder('${o.id}',{fulfillment:'unfulfilled'},'Marked unfulfilled')">Mark unfulfilled</button>`:`<button class="btn pri" onclick="fulfillDlg('${o.id}')">Fulfill items</button>`):''}</div></div>
+ <div class="card"><h2>${o.payment==='paid'?'Paid':'Payment pending'}</h2><table><tr><td>Subtotal</td><td class="right">${money(o.subtotal)}</td></tr>${o.discount?`<tr><td>Discount ${esc(o.discountCode||'')}</td><td class="right">−${money(o.discount)}</td></tr>`:''}<tr><td>Shipping</td><td class="right">${o.shipping?money(o.shipping):'Free'}</td></tr><tr><td><b>Total</b></td><td class="right"><b>${money(o.total)}</b></td></tr></table>
+ <div class="flex" style="justify-content:flex-end;margin-top:12px">${o.status!=='cancelled'&&o.payment!=='paid'?`<button class="btn pri" onclick="setOrder('${o.id}',{payment:'paid'},'Marked as paid')">Mark as paid</button>`:''}</div></div>
+ <div class="card"><h2>Timeline</h2><div class="f"><textarea id="ocomment" rows="2" placeholder="Leave a note…"></textarea></div><button class="btn sm" onclick="addNote('${o.id}')">Post</button><div class="timeline" style="margin-top:14px">${o.log.slice().reverse().map(l=>`<div><b>${esc(l.m)}</b><br><span class="muted">${fmtDate(l.t)}</span></div>`).join('')}</div></div>
+ </div><div>
+ <div class="card"><h2>Notes</h2><p class="muted">${esc(o.note)||'No notes from customer'}</p></div>
+ <div class="card"><h2>Customer</h2><p><a href="#/customer/${encodeURIComponent((c.email||'').toLowerCase())}">${esc(c.first)} ${esc(c.last)}</a></p><h2>Contact</h2><p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br>${esc(c.phone)||'<span class=muted>No phone</span>'}</p><h2>Shipping address</h2><p>${esc(c.first)} ${esc(c.last)}<br>${esc(c.address1)}${c.address2?'<br>'+esc(c.address2):''}<br>${esc(c.city)}, ${esc(c.state)} ${esc(c.zip)}<br>${esc(c.country||'United States')}</p></div>
+ ${o.status!=='cancelled'?`<button class="btn dang" onclick="if(confirm('Cancel this order?'))setOrder('${o.id}',{status:'cancelled'},'Order cancelled')">Cancel order</button>`:`<button class="btn" onclick="setOrder('${o.id}',{status:'open'},'Order reopened')">Reopen order</button>`}
+ </div></div>`);}
+async function setOrder(id,patch,msg){const o=S.orders.find(x=>String(x.id)===String(id));Object.assign(o,patch);o.log=(o.log||[]).concat({t:new Date().toISOString(),m:msg});await PSDB.saveOrder(o);toast(msg);closeDrawer();route();}
+function fulfillDlg(id){drawer(`<h2>Fulfill items</h2><div class="grid2"><div class="f"><label>Carrier</label><select id="fcar"><option>USPS</option><option>UPS</option><option>FedEx</option><option>DHL</option><option>In-store pickup</option><option>Other</option></select></div><div class="f"><label>Tracking number</label><input id="ftrk"></div></div><div class="flex" style="justify-content:flex-end"><button class="btn" onclick="closeDrawer()">Cancel</button><button class="btn pri" onclick="setOrder('${id}',{fulfillment:'fulfilled',carrier:$('#fcar').value,tracking:$('#ftrk').value},'Items fulfilled')">Fulfill</button></div>`)}
+async function addNote(id){const t=$('#ocomment').value.trim();if(!t)return;setOrder(id,{},'Note: '+t)}
+
+function pageProducts(f){ f=f||'all'; const q=(sessionStorage.pq||'').toLowerCase();
+ const F={all:p=>true,active:p=>p.status!=='draft',draft:p=>p.status==='draft',soldout:p=>!p.v.some(v=>v[5])};
+ const list=S.products.filter(F[f]||F.all).filter(p=>!q||(p.t+' '+p.ty+' '+p.h).toLowerCase().includes(q));
+ shell('products',`<div class="hd"><h1>Products</h1><span class="sp"></span><button class="btn" onclick="exportProducts()">Export</button><a class="btn pri" href="#/products/new">Add product</a></div>
+ <div class="card tbl"><div class="tabs">${['all','active','draft','soldout'].map(t=>`<button class="${f===t?'on':''}" onclick="location.hash='#/products/${t}'">${t==='soldout'?'Sold out':t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
+ <div class="tools"><input placeholder="Search products" value="${esc(sessionStorage.pq||'')}" oninput="sessionStorage.pq=this.value;clearTimeout(window._pq);window._pq=setTimeout(()=>{pageProducts('${f}');const i=document.querySelector('.tools input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},300)"></div>
+ <table><thead><tr><th></th><th>Product</th><th>Status</th><th>Inventory</th><th>Type</th><th class="right">Price</th></tr></thead><tbody>${list.map(p=>{const pr=p.v.map(v=>cents(v[3]));const lo=Math.min(...pr),hi=Math.max(...pr);const st=pStock(p);
+ return `<tr class="row" onclick="location.hash='#/product/${p.h}'"><td style="width:52px"><img class="thumb" src="${IMG(p.i[0],120)}" loading="lazy"></td><td><b>${esc(p.t)}</b></td><td>${p.status==='draft'?'<span class="pill mut">Draft</span>':'<span class="pill ok">Active</span>'}</td><td>${st?`${st} of ${p.v.length} variants in stock`:'<span style="color:#c4290f">Sold out</span>'}</td><td>${esc(p.ty)}</td><td class="right">${lo===hi?money(lo):money(lo)+' – '+money(hi)}</td></tr>`}).join('')}</tbody></table>
+ <p class="muted" style="padding:10px">${list.length} products</p></div>`);}
+function exportProducts(){const rows=[['Handle','Title','Type','Status','Option1','Option2','Option3','Price','Compare at','In stock','Image']];S.products.forEach(p=>p.v.forEach(v=>rows.push([p.h,p.t,p.ty,p.status||'active',v[0],v[1],v[2],v[3],v[4],v[5]?'yes':'no',IMG(p.i[0])])));
+ const csv=rows.map(r=>r.map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='products.csv';a.click();}
+
+let ED=null;
+function pageProduct(h){
+ const isNew=h==='new';const src=isNew?{h:'',t:'',ty:'',o:[['Size',['S','M','L']]],v:[],i:[],desc:'',status:'draft'}:S.products.find(p=>p.h===h);
+ if(!src)return shell('products','<p>Product not found.</p>');
+ ED=JSON.parse(JSON.stringify(src));ED._new=isNew;ED._fit=ED._fit||{};
+ if(isNew&&!ED.v.length)ED.v=genVariants(ED.o,[]);
+ renderEditor();}
+function genVariants(opts,old){const lists=opts.map(o=>o[1]);let combos=[[]];lists.forEach(l=>{const n=[];combos.forEach(c=>l.forEach(x=>n.push(c.concat(x))));combos=n});
+ return combos.map(c=>{const f=old.find(v=>c.every((x,i)=>v[i]===x));const base=old[0]||[null,null,null,'0.00',null,1];return f||[c[0]||null,c[1]||null,c[2]||null,base[3],base[4],1]})}
+function renderEditor(){const p=ED,colls=S.collections.filter(c=>(c.products||[]).includes(p.h));
+ shell('products',`<div class="hd"><a class="btn sm" href="#/products">←</a><h1>${p._new?'Add product':esc(p.t)}</h1><span class="sp"></span>${p._new?'':`<a class="btn" href="/products/${p.h}" target="_blank">View ↗</a><button class="btn" onclick="dupProduct()">Duplicate</button>`}<button class="btn pri" onclick="saveProduct()">Save</button></div>
+ <div class="cols"><div>
+ <div class="card"><div class="f"><label>Title</label><input id="ptitle" value="${esc(p.t)}" placeholder="Short sleeve t-shirt"></div><div class="f"><label>Description</label><div id="pdesc" contenteditable="true" style="min-height:160px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--panel)">${p.desc||''}</div></div></div>
+ <div class="card"><h2>Media</h2><div class="media">${p.i.map((u,k)=>`<div class="m ${p._fit[k]?'fit':''}">${k===0?'<span class="first">Main</span>':''}<img src="${IMG(u,400)}"><div class="acts"><button onclick="fitImg(${k})">Fit</button>${k?`<button onclick="moveImg(${k})">◀</button>`:''}<button onclick="rmImg(${k})">✕</button></div></div>`).join('')}
+ <label class="add" style="cursor:pointer;font-weight:500">＋ Upload<input type="file" accept="image/*" multiple hidden onchange="uploadImgs(this.files)"><span style="font-size:11px" onclick="event.preventDefault();addImgUrl()">or add from URL</span></label></div></div>
+ <div class="card"><h2>Variants</h2>${p.o.map((o,k)=>`<div class="grid2 f"><div><label>Option name</label><input value="${esc(o[0])}" onchange="ED.o[${k}][0]=this.value"></div><div><label>Values (comma separated)</label><input value="${esc(o[1].join(', '))}" onchange="setOptVals(${k},this.value)"></div></div>`).join('')}
+ <div class="flex f">${p.o.length<3?`<button class="btn sm" onclick="ED.o.push(['Color',['Black']]);ED.v=genVariants(ED.o,[]);renderEditor()">+ Add option</button>`:''}${p.o.length>1?`<button class="btn sm dang" onclick="ED.o.pop();ED.v=genVariants(ED.o,ED.v.map(v=>[v[0],ED.o.length>1?v[1]:null,null,v[3],v[4],v[5]]));renderEditor()">Remove last option</button>`:''}
+ <span class="sp" style="flex:1"></span><label style="margin:0">Set all prices</label><input style="width:90px" placeholder="0.00" onchange="ED.v.forEach(v=>v[3]=(+this.value).toFixed(2));renderEditor()"></div>
+ <table class="vt"><thead><tr><th>Variant</th><th>Price</th><th>Compare-at</th><th>In stock</th></tr></thead><tbody>${p.v.map((v,k)=>`<tr><td>${esc([v[0],v[1],v[2]].filter(Boolean).join(' / '))}</td><td><input value="${esc(v[3])}" onchange="ED.v[${k}][3]=(+this.value||0).toFixed(2)"></td><td><input value="${esc(v[4]||'')}" placeholder="—" onchange="ED.v[${k}][4]=this.value?(+this.value).toFixed(2):null"></td><td><input type="checkbox" style="width:auto" ${v[5]?'checked':''} onchange="ED.v[${k}][5]=this.checked?1:0"></td></tr>`).join('')}</tbody></table></div>
+ </div><div>
+ <div class="card"><h2>Status</h2><select id="pstatus"><option value="active" ${p.status!=='draft'?'selected':''}>Active</option><option value="draft" ${p.status==='draft'?'selected':''}>Draft</option></select></div>
+ <div class="card"><h2>Product organization</h2><div class="f"><label>Type</label><input id="ptype" value="${esc(p.ty)}"></div><label>Collections</label><div style="max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px">${S.collections.map(c=>`<label style="font-weight:400;display:flex;gap:8px;align-items:center;margin:4px 0"><input type="checkbox" style="width:auto" class="pcoll" value="${c.h}" ${colls.some(x=>x.h===c.h)?'checked':''}>${esc(c.t)}</label>`).join('')}</div></div>
+ <div class="card"><h2>Search engine listing</h2><div class="f"><label>URL handle</label><input id="phandle" value="${esc(p.h)}" ${p._new?'':'disabled'} placeholder="auto from title"></div><p class="muted">perfectsilhouette27.com/products/${esc(p.h||'…')}</p></div>
+ ${p._new?'':`<button class="btn dang" onclick="delProduct()">Delete product</button>`}
+ </div></div>`);}
+function setOptVals(k,val){ED.o[k][1]=val.split(',').map(s=>s.trim()).filter(Boolean);ED.v=genVariants(ED.o,ED.v);renderEditor()}
+function syncEd(){ED.t=$('#ptitle').value.trim();ED.desc=$('#pdesc').innerHTML;ED.status=$('#pstatus').value;ED.ty=$('#ptype').value.trim();if(ED._new)ED.h=slug($('#phandle').value||ED.t)}
+function fitImg(k){syncEd();ED._fit[k]=!ED._fit[k];renderEditor()}
+function moveImg(k){syncEd();const a=ED.i;[a[k-1],a[k]]=[a[k],a[k-1]];renderEditor()}
+function rmImg(k){syncEd();ED.i.splice(k,1);renderEditor()}
+function addImgUrl(){const u=prompt('Image URL');if(u){syncEd();ED.i.push(u.trim());renderEditor()}}
+async function uploadImgs(files){syncEd();toast('Uploading…');for(const f of files){try{ED.i.push(await PSDB.uploadImage(f))}catch(e){alert('Upload failed: '+e.message)}}renderEditor()}
+async function saveProduct(){syncEd();if(!ED.t)return alert('Add a title');if(!ED.h)return alert('Add a URL handle');if(ED._new&&S.products.some(p=>p.h===ED.h))return alert('That URL handle is already used');
+ const p={...ED};delete p._new;delete p._fit;await PSDB.saveProduct(p);
+ const chosen=[...document.querySelectorAll('.pcoll')].filter(x=>x.checked).map(x=>x.value);
+ for(const c of S.collections){const has=(c.products||[]).includes(p.h),want=chosen.includes(c.h);if(has!==want){c.products=want?[p.h].concat(c.products||[]):c.products.filter(x=>x!==p.h);await PSDB.saveCollection(c)}}
+ const i=S.products.findIndex(x=>x.h===p.h);if(i>=0)S.products[i]=p;else S.products.unshift(p);toast('Product saved');location.hash='#/product/'+p.h;if(!ED._new)renderEditor();ED._new=false}
+function dupProduct(){syncEd();ED=JSON.parse(JSON.stringify(ED));ED._new=true;ED.t+=' (copy)';ED.h='';ED.status='draft';renderEditor()}
+async function delProduct(){if(!confirm('Delete this product? This cannot be undone.'))return;await PSDB.deleteProduct(ED.h);S.products=S.products.filter(p=>p.h!==ED.h);toast('Product deleted');location.hash='#/products'}
+
+function pageCollections(){shell('collections',`<div class="hd"><h1>Collections</h1><span class="sp"></span><button class="btn pri" onclick="editColl()">Create collection</button></div>
+ <div class="card tbl"><table><thead><tr><th></th><th>Title</th><th>Products</th><th>URL</th></tr></thead><tbody>${S.collections.map(c=>{const f=S.products.find(p=>p.h===(c.products||[])[0]);return `<tr class="row" onclick="editColl('${c.h}')"><td style="width:52px"><img class="thumb" src="${f?IMG(f.i[0],120):''}"></td><td><b>${esc(c.t)}</b></td><td>${(c.products||[]).length}</td><td class="muted">/collections/${c.h}</td></tr>`}).join('')}</tbody></table></div>`)}
+function editColl(h){const c=h?S.collections.find(x=>x.h===h):{h:'',t:'',products:[]};
+ drawer(`<h2>${h?'Edit collection':'Create collection'}</h2><div class="f"><label>Title</label><input id="ct" value="${esc(c.t)}"></div><label>Products (${(c.products||[]).length})</label><input placeholder="Filter" oninput="document.querySelectorAll('.cpl').forEach(l=>l.style.display=l.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none')" style="margin-bottom:6px"><div style="max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px">${S.products.map(p=>`<label class="cpl" style="font-weight:400;display:flex;gap:8px;align-items:center;margin:4px 0"><input type="checkbox" style="width:auto" class="cp" value="${p.h}" ${(c.products||[]).includes(p.h)?'checked':''}>${esc(p.t)}</label>`).join('')}</div>
+ <div class="flex" style="justify-content:flex-end;margin-top:12px">${h?`<button class="btn dang" onclick="delColl('${h}')">Delete</button><span style="flex:1"></span>`:''}<button class="btn" onclick="closeDrawer()">Cancel</button><button class="btn pri" onclick="saveColl('${h||''}')">Save</button></div>`)}
+async function saveColl(h){const t=$('#ct').value.trim();if(!t)return alert('Add a title');const chosen=[...document.querySelectorAll('.cp')].filter(x=>x.checked).map(x=>x.value);
+ let c=h?S.collections.find(x=>x.h===h):{h:slug(t),t,products:[]};if(!h&&S.collections.some(x=>x.h===c.h))return alert('A collection with that name exists');
+ c.t=t;c.products=(c.products||[]).filter(x=>chosen.includes(x)).concat(chosen.filter(x=>!(c.products||[]).includes(x)));await PSDB.saveCollection(c);if(!h)S.collections.push(c);closeDrawer();toast('Collection saved');route()}
+async function delColl(h){if(!confirm('Delete this collection? Products are kept.'))return;await PSDB.deleteCollection(h);S.collections=S.collections.filter(c=>c.h!==h);closeDrawer();route()}
+
+function customersAll(){const m={};S.customers.forEach(c=>m[c.email]={...c,orders:[],spent:0});S.orders.forEach(o=>{const e=(o.customer.email||'').toLowerCase();m[e]=m[e]||{email:e,first:o.customer.first,last:o.customer.last,phone:o.customer.phone,orders:[],spent:0};m[e].orders.push(o);if(o.status!=='cancelled')m[e].spent+=o.total});return Object.values(m)}
+function pageCustomers(){const list=customersAll();shell('customers',`<div class="hd"><h1>Customers</h1><span class="sp"></span><button class="btn pri" onclick="editCust()">Add customer</button></div>
+ <div class="card tbl">${list.length?`<table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th class="right">Amount spent</th></tr></thead><tbody>${list.map(c=>`<tr class="row" onclick="location.hash='#/customer/${encodeURIComponent(c.email)}'"><td><b>${esc(c.first)} ${esc(c.last)}</b></td><td>${esc(c.email)}</td><td>${esc(c.phone)}</td><td>${c.orders.length}</td><td class="right">${money(c.spent)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted" style="padding:16px">No customers yet.</p>'}</div>`)}
+function pageCustomer(email){email=decodeURIComponent(email);const c=customersAll().find(x=>x.email===email);if(!c)return shell('customers','<p>Customer not found.</p>');
+ shell('customers',`<div class="hd"><a class="btn sm" href="#/customers">←</a><h1>${esc(c.first)} ${esc(c.last)}</h1><span class="sp"></span><button class="btn" onclick="editCust('${esc(c.email)}')">Edit</button></div>
+ <div class="cols"><div><div class="stats" style="grid-template-columns:repeat(2,1fr)"><div class="stat"><small>Amount spent</small><b>${money(c.spent)}</b></div><div class="stat"><small>Orders</small><b>${c.orders.length}</b></div></div><div class="card tbl"><div class="tools"><b>Orders</b></div>${orderTable(c.orders)}</div></div>
+ <div><div class="card"><h2>Contact</h2><p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br>${esc(c.phone)||''}</p><h2>Address</h2><p>${esc(c.address)||'<span class=muted>None</span>'}</p></div><div class="card"><h2>Notes</h2><p>${esc(c.notes)||'<span class=muted>None</span>'}</p></div></div></div>`)}
+function editCust(email){const c=email?customersAll().find(x=>x.email===email):{email:'',first:'',last:'',phone:'',address:'',notes:''};
+ drawer(`<h2>${email?'Edit customer':'Add customer'}</h2><div class="grid2"><div class="f"><label>First name</label><input id="cf" value="${esc(c.first)}"></div><div class="f"><label>Last name</label><input id="cl" value="${esc(c.last)}"></div></div><div class="f"><label>Email</label><input id="ce" value="${esc(c.email)}" ${email?'disabled':''}></div><div class="f"><label>Phone</label><input id="cph" value="${esc(c.phone)}"></div><div class="f"><label>Address</label><input id="ca" value="${esc(c.address)}"></div><div class="f"><label>Notes</label><textarea id="cn" rows="3">${esc(c.notes)}</textarea></div><div class="flex" style="justify-content:flex-end"><button class="btn" onclick="closeDrawer()">Cancel</button><button class="btn pri" onclick="saveCust()">Save</button></div>`)}
+async function saveCust(){const e=$('#ce').value.trim().toLowerCase();if(!e)return alert('Add an email');const c={email:e,first:$('#cf').value,last:$('#cl').value,phone:$('#cph').value,address:$('#ca').value,notes:$('#cn').value,created:new Date().toISOString()};
+ const old=S.customers.find(x=>x.email===e);if(old)c.created=old.created;await PSDB.saveCustomer(c);S.customers=S.customers.filter(x=>x.email!==e).concat(c);closeDrawer();toast('Customer saved');route()}
+
+function pageDiscounts(){shell('discounts',`<div class="hd"><h1>Discounts</h1><span class="sp"></span><button class="btn pri" onclick="editDisc()">Create discount</button></div>
+ <div class="card tbl">${S.discounts.length?`<table><thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Minimum</th><th>Used</th><th>Status</th></tr></thead><tbody>${S.discounts.map(d=>{const used=S.orders.filter(o=>o.discountCode===d.code).length;return `<tr class="row" onclick="editDisc('${esc(d.code)}')"><td><b>${esc(d.code)}</b></td><td>${d.type==='percent'?'Percentage':d.type==='shipping'?'Free shipping':'Fixed amount'}</td><td>${d.type==='percent'?d.value+'%':d.type==='shipping'?'—':'$'+d.value}</td><td>${d.min?'$'+d.min:'None'}</td><td>${used}</td><td>${d.active&&!(d.ends&&new Date(d.ends)<new Date())?'<span class="pill ok">Active</span>':'<span class="pill mut">Inactive</span>'}</td></tr>`}).join('')}</tbody></table>`:'<p class="muted" style="padding:16px">No discount codes yet.</p>'}</div>`)}
+function editDisc(code){const d=code?S.discounts.find(x=>x.code===code):{code:'',type:'percent',value:10,min:0,active:true,ends:''};
+ drawer(`<h2>${code?'Edit discount':'Create discount'}</h2><div class="f"><label>Discount code</label><div class="flex"><input id="dc" value="${esc(d.code)}" ${code?'disabled':''} style="text-transform:uppercase"><button class="btn" onclick="$('#dc').value=Math.random().toString(36).slice(2,10).toUpperCase()" ${code?'disabled':''}>Generate</button></div></div>
+ <div class="grid2"><div class="f"><label>Type</label><select id="dt"><option value="percent" ${d.type==='percent'?'selected':''}>Percentage</option><option value="fixed" ${d.type==='fixed'?'selected':''}>Fixed amount ($)</option><option value="shipping" ${d.type==='shipping'?'selected':''}>Free shipping</option></select></div><div class="f"><label>Value</label><input id="dv" type="number" value="${esc(d.value)}"></div></div>
+ <div class="grid2"><div class="f"><label>Minimum order ($)</label><input id="dm" type="number" value="${esc(d.min||0)}"></div><div class="f"><label>Ends (optional)</label><input id="de" type="date" value="${esc(d.ends||'')}"></div></div>
+ <label style="font-weight:400;display:flex;gap:8px;align-items:center"><input id="da" type="checkbox" style="width:auto" ${d.active?'checked':''}> Active</label>
+ <div class="flex" style="justify-content:flex-end;margin-top:12px">${code?`<button class="btn dang" onclick="delDisc('${esc(code)}')">Delete</button><span style="flex:1"></span>`:''}<button class="btn" onclick="closeDrawer()">Cancel</button><button class="btn pri" onclick="saveDisc()">Save</button></div>`)}
+async function saveDisc(){const d={code:$('#dc').value.trim().toUpperCase(),type:$('#dt').value,value:+$('#dv').value||0,min:+$('#dm').value||0,ends:$('#de').value,active:$('#da').checked};if(!d.code)return alert('Add a code');
+ await PSDB.saveDiscount(d);S.discounts=S.discounts.filter(x=>x.code!==d.code).concat(d);closeDrawer();toast('Discount saved');route()}
+async function delDisc(code){if(!confirm('Delete this discount?'))return;await PSDB.deleteDiscount(code);S.discounts=S.discounts.filter(x=>x.code!==code);closeDrawer();route()}
+
+function pageAnalytics(){const days=30,day=864e5,now=new Date();now.setHours(0,0,0,0);const buckets=[];for(let i=days-1;i>=0;i--){const d=new Date(now-i*day);buckets.push({d,v:0,n:0})}
+ const ok=S.orders.filter(o=>o.status!=='cancelled');ok.forEach(o=>{const d=new Date(o.date);d.setHours(0,0,0,0);const b=buckets.find(x=>+x.d===+d);if(b){b.v+=o.total;b.n++}});
+ const max=Math.max(1,...buckets.map(b=>b.v)),tot=buckets.reduce((a,b)=>a+b.v,0),cnt=buckets.reduce((a,b)=>a+b.n,0);
+ const top={};ok.forEach(o=>o.items.forEach(i=>{top[i.t]=top[i.t]||{q:0,v:0};top[i.t].q+=i.q;top[i.t].v+=i.p*i.q}));const tl=Object.entries(top).sort((a,b)=>b[1].v-a[1].v).slice(0,10);
+ shell('analytics',`<div class="hd"><h1>Analytics</h1><span class="muted">Last 30 days</span></div>
+ <div class="stats"><div class="stat"><small>Total sales</small><b>${money(tot)}</b></div><div class="stat"><small>Orders</small><b>${cnt}</b></div><div class="stat"><small>Average order value</small><b>${money(cnt?tot/cnt:0)}</b></div><div class="stat"><small>Customers</small><b>${customersAll().length}</b></div></div>
+ <div class="card"><h2>Sales over time</h2><div class="chart">${buckets.map(b=>`<div style="height:${b.v/max*100}%" data-t="${b.d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}: ${money(b.v)}"></div>`).join('')}</div></div>
+ <div class="card tbl"><div class="tools"><b>Top products</b></div>${tl.length?`<table><thead><tr><th>Product</th><th>Units</th><th class="right">Sales</th></tr></thead><tbody>${tl.map(([t,x])=>`<tr><td>${esc(t)}</td><td>${x.q}</td><td class="right">${money(x.v)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted" style="padding:16px">No sales yet.</p>'}</div>`)}
+
+function pageSettings(){const s=S.settings;shell('settings',`<div class="page narrow"><div class="hd"><h1>Settings</h1><span class="sp"></span><button class="btn pri" onclick="saveSettings()">Save</button></div>
+ <div class="card"><h2>Store details</h2><div class="grid2"><div class="f"><label>Store name</label><input id="sn" value="${esc(s.name)}"></div><div class="f"><label>Contact email</label><input id="se" value="${esc(s.email)}"></div></div><div class="grid2"><div class="f"><label>Phone</label><input id="sp" value="${esc(s.phone)}"></div><div class="f"><label>Currency</label><input value="USD" disabled></div></div></div>
+ <div class="card"><h2>Shipping</h2><div class="grid2"><div class="f"><label>Flat shipping rate ($)</label><input id="ss" type="number" value="${esc(s.shipFlat)}"></div><div class="f"><label>Free shipping over ($)</label><input id="sf" type="number" value="${esc(s.freeOver)}"></div></div><p class="muted">Ships to U.S. destinations only.</p></div>
+ <div class="card"><h2>Payments</h2><p class="muted">Online card payments are not connected yet. Orders come in as "Payment pending" and can be marked as paid.</p></div>
+ <div class="card"><h2>App color</h2><div class="themes">${['darker','dark','grey','white'].map(t=>`<button class="${(UI.theme||'white')===t?'on':''}" onclick="UI.theme='${t}';localStorage.setItem('ps_admin_ui',JSON.stringify(UI));applyTheme();pageSettings()">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
+ <h2 style="margin-top:16px">Work area background</h2><div class="flex">${['','#ffffff','#f1f1f1','#e5e7eb','#d1d5db','#1f2937','#111827','#000000'].map(c=>`<button class="sw ${(UI.work||'')===c?'on':''}" title="${c||'Default'}" style="background:${c||'linear-gradient(135deg,#fff 50%,#ddd 50%)'}" onclick="UI.work='${c}';localStorage.setItem('ps_admin_ui',JSON.stringify(UI));applyTheme();pageSettings()"></button>`).join('')}<input type="color" style="width:44px;padding:2px;height:34px" value="${UI.work||'#f1f1f1'}" onchange="UI.work=this.value;localStorage.setItem('ps_admin_ui',JSON.stringify(UI));applyTheme()"></div></div>
+ ${PSDB.live?'':`<div class="card"><h2>Preview data</h2><p class="muted">Reset this browser's preview data back to the original catalog.</p><button class="btn dang" onclick="if(confirm('Reset all preview data?')){PSDB.resetLocal();location.reload()}">Reset preview data</button></div>`}</div>`)}
+async function saveSettings(){const s={...S.settings,name:$('#sn').value,email:$('#se').value,phone:$('#sp').value,shipFlat:+$('#ss').value||0,freeOver:+$('#sf').value||0};await PSDB.saveSettings(s);S.settings=s;toast('Settings saved')}
+
+function pageSearch(q){q=decodeURIComponent(q||'').toLowerCase();const P=S.products.filter(p=>p.t.toLowerCase().includes(q)),O=S.orders.filter(o=>(String(o.number)+' '+o.customer.first+' '+o.customer.last+' '+o.customer.email).toLowerCase().includes(q)),C=customersAll().filter(c=>(c.first+' '+c.last+' '+c.email).toLowerCase().includes(q));
+ shell('',`<div class="hd"><h1>Search: ${esc(q)}</h1></div><div class="card"><h2>Products (${P.length})</h2>${P.slice(0,20).map(p=>`<p><a href="#/product/${p.h}">${esc(p.t)}</a></p>`).join('')||'<p class=muted>None</p>'}</div><div class="card"><h2>Orders (${O.length})</h2>${O.slice(0,20).map(o=>`<p><a href="#/order/${o.id}">#${o.number} · ${esc(o.customer.first)} ${esc(o.customer.last)}</a></p>`).join('')||'<p class=muted>None</p>'}</div><div class="card"><h2>Customers (${C.length})</h2>${C.slice(0,20).map(c=>`<p><a href="#/customer/${encodeURIComponent(c.email)}">${esc(c.first)} ${esc(c.last)} · ${esc(c.email)}</a></p>`).join('')||'<p class=muted>None</p>'}</div>`)}
+
+function pageOrderNew(){const opts=S.products.flatMap(p=>p.v.map((v,i)=>`<option value="${p.h}|${i}">${esc(p.t)} — ${esc([v[0],v[1],v[2]].filter(x=>x&&x!=='Default Title').join(' / '))} · $${v[3]}</option>`)).join('');
+ shell('orders',`<div class="page narrow"><div class="hd"><a class="btn sm" href="#/orders">←</a><h1>Create order</h1><span class="sp"></span><button class="btn pri" onclick="saveManualOrder()">Create order</button></div>
+ <div class="card"><h2>Products</h2><div class="flex"><select id="mo">${opts}</select><input id="mq" type="number" value="1" style="width:80px"><button class="btn" onclick="addMO()">Add</button></div><table id="molist" style="margin-top:10px"></table></div>
+ <div class="card"><h2>Customer</h2><div class="grid2"><div class="f"><label>First name</label><input id="m_first"></div><div class="f"><label>Last name</label><input id="m_last"></div></div><div class="grid2"><div class="f"><label>Email</label><input id="m_email"></div><div class="f"><label>Phone</label><input id="m_phone"></div></div><div class="f"><label>Address</label><input id="m_address1"></div><div class="grid3"><div class="f"><label>City</label><input id="m_city"></div><div class="f"><label>State</label><input id="m_state"></div><div class="f"><label>ZIP</label><input id="m_zip"></div></div>
+ <label style="font-weight:400;display:flex;gap:8px;align-items:center"><input id="m_paid" type="checkbox" style="width:auto" checked> Paid (in-store sale)</label></div></div>`);window.MO=[];}
+function addMO(){const [h,i]=$('#mo').value.split('|');const p=S.products.find(x=>x.h===h),v=p.v[+i];MO.push({k:h+'|'+i,h,vi:+i,t:p.t,o:[v[0],v[1],v[2]].filter(x=>x&&x!=='Default Title').join(' / '),p:cents(v[3]),img:p.i[0]||'',q:Math.max(1,+$('#mq').value||1)});
+ $('#molist').innerHTML=MO.map((m,n)=>`<tr><td>${esc(m.t)} <span class=muted>${esc(m.o)}</span></td><td>× ${m.q}</td><td class="right">${money(m.p*m.q)}</td><td><button class="btn sm" onclick="MO.splice(${n},1);this.closest('tr').remove()">✕</button></td></tr>`).join('')}
+async function saveManualOrder(){if(!MO.length)return alert('Add a product');const c={};['first','last','email','phone','address1','city','state','zip'].forEach(k=>c[k]=$('#m_'+k).value);
+ const sub=MO.reduce((a,i)=>a+i.p*i.q,0),ship=0;const o={id:'PS'+Date.now().toString().slice(-8),date:new Date().toISOString(),customer:c,items:MO,subtotal:sub,discount:0,shipping:ship,total:sub+ship,note:'',status:'open',payment:$('#m_paid').checked?'paid':'pending',fulfillment:'unfulfilled',source:'admin',log:[{t:new Date().toISOString(),m:'Order created in admin'}]};
+ const r=await PSDB.createOrder(o);await loadAll();toast('Order created');location.hash='#/order/'+o.id}
+
+/* router */
+async function route(){const [r,a]=location.hash.replace(/^#\/?/,'').split('/');
+ ({home:pageHome,orders:()=>pageOrders(a),order:()=>pageOrder(a),'order-new':pageOrderNew,products:()=>a==='new'?pageProduct('new'):pageProducts(a),product:()=>pageProduct(a),collections:pageCollections,customers:pageCustomers,customer:()=>pageCustomer(a),discounts:pageDiscounts,analytics:pageAnalytics,settings:pageSettings,search:()=>pageSearch(a)}[r||'home']||pageHome)();window.scrollTo(0,0)}
+window.onhashchange=()=>{closeDrawer();route()};
+
+/* login */
+async function start(){const s=await PSDB.session();if(!s){app.innerHTML=`<div class="card login"><img src="https://cdn.shopify.com/s/files/1/0546/0964/1651/files/logo-perfect-silhouette-170.png?width=300" alt="Perfect Silhouette"><h1 style="text-align:center;margin-bottom:16px">Log in</h1><div class="f"><label>Email</label><input id="le" type="email" autocomplete="username"></div><div class="f"><label>Password</label><input id="lp" type="password" autocomplete="current-password"></div><button class="btn pri" style="width:100%" id="lb">Log in</button><p class="muted" id="lm" style="text-align:center"></p><p style="text-align:center"><a href="#" id="lsu">First time? Create the owner account</a></p></div>`;
+ const go=async up=>{$('#lm').textContent='…';const r=up?await PSDB.signUp($('#le').value,$('#lp').value):await PSDB.signIn($('#le').value,$('#lp').value);if(r.error){$('#lm').textContent=r.error;return}if(up){$('#lm').textContent='Account created. Check your email to confirm, then log in.';return}start()};
+ $('#lb').onclick=()=>go(false);$('#lp').onkeydown=e=>{if(e.key==='Enter')go(false)};$('#lsu').onclick=e=>{e.preventDefault();go(true)};return}
+ app.innerHTML='<p style="padding:40px;text-align:center" class="muted">Loading…</p>';
+ try{await loadAll()}catch(e){app.innerHTML=`<div class="card login"><h2>Can't load store data</h2><p>${esc(e.message)}</p><p class="muted">This account may not be an admin yet.</p><button class="btn" onclick="logout()">Log out</button></div>`;return}
+ route()}
+start();
+</script>
+</body></html>
