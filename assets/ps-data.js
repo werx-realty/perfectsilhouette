@@ -9,7 +9,12 @@ const LKEY = 'psdb_v1';
 let sb = null;
 async function client(){ if(sb) return sb; if(!window.supabase){ await new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=r;s.onerror=j;document.head.appendChild(s)}) } sb = window.supabase.createClient(CFG.url, CFG.key); return sb; }
 
-const DEFAULT_SETTINGS = {name:'Perfect Silhouette', email:'info@perfect-silhouette.com', phone:'661-404-7417', shipFlat:8, freeOver:100, currency:'USD', announcement:'Free shipping on orders over $100.'};
+const DEFAULT_SETTINGS = {name:'Perfect Silhouette', email:'info@perfect-silhouette.com', phone:'661-404-7417', shipFlat:8, freeOver:100, currency:'USD', announcement:'Free shipping on orders over $100.',
+  stores:[{id:'delano',name:'Delano',address:'816 11th Avenue, Delano, CA 93215',tax:0},{id:'bakersfield',name:'Bakersfield',address:'3699 Ming Avenue, Suite H, Bakersfield, CA 93309',tax:0}]};
+/* inventory: product.stock = {storeId: [qty per variant]}. No stock object = not tracked (uses the in-stock switch). */
+const qtyTotal=(p,i)=>Object.values(p.stock||{}).reduce((a,arr)=>a+(+(arr||[])[i]||0),0);
+function norm(p){ if(p&&p.stock){ p.v.forEach((v,i)=>v[5]=qtyTotal(p,i)>0?1:0); } return p; }
+function takeStock(p,vi,q,store){ if(!p||!p.stock) return; if(!store||!p.stock[store]){ store=Object.keys(p.stock).sort((a,b)=>((p.stock[b]||[])[vi]||0)-((p.stock[a]||[])[vi]||0))[0]; } if(!store) return; const arr=p.stock[store]=p.stock[store]||[]; arr[vi]=Math.max(0,(+arr[vi]||0)-q); norm(p); }
 
 /* ---------- local store ---------- */
 function seed(){
@@ -28,7 +33,8 @@ async function sbDel(table, id){ const c=await client(); const {error}=await c.f
 
 const db = {
   live: LIVE,
-  async listProducts(){ return LIVE ? sbList('products') : load().products; },
+  async listProducts(){ return (LIVE ? await sbList('products') : load().products).map(norm); },
+  qtyTotal, norm,
   async saveProduct(p){ if(LIVE) return sbSave('products',p.h,p); const d=load(); up(d.products,'h',p); save(d); return p; },
   async deleteProduct(h){ if(LIVE) return sbDel('products',h); const d=load(); d.products=d.products.filter(x=>x.h!==h); save(d); },
   async listCollections(){ return LIVE ? sbList('collections') : load().collections; },
@@ -58,7 +64,8 @@ const db = {
   async createOrder(order){
     if(LIVE){ const c=await client(); const {data,error}=await c.rpc('place_order',{p_order:order}); if(error) throw error; return data; }
     const d=load(); order.number = 1001 + d.orders.length; d.orders.unshift(order);
-    const em=(order.customer.email||'').toLowerCase(); const cu=d.customers.find(c=>c.email===em)||{email:em, first:order.customer.first, last:order.customer.last, phone:order.customer.phone, created:order.date, notes:''};
+    order.items.forEach(it=>takeStock(d.products.find(p=>p.h===it.h),it.vi,it.q,order.store));
+    const em=(order.customer.email||'').toLowerCase(); if(!em){ save(d); return {id:order.id, number:order.number}; } const cu=d.customers.find(c=>c.email===em)||{email:em, first:order.customer.first, last:order.customer.last, phone:order.customer.phone, created:order.date, notes:''};
     cu.address=[order.customer.address1,order.customer.city,order.customer.state,order.customer.zip].filter(Boolean).join(', ');
     up(d.customers,'email',cu); save(d); return {id:order.id, number:order.number};
   },
@@ -67,6 +74,9 @@ const db = {
   async signUp(email,pw){ const c=await client(); const {error}=await c.auth.signUp({email,password:pw}); return error?{error:error.message}:{ok:true}; },
   async session(){ if(!LIVE) return {local:true}; const c=await client(); const {data}=await c.auth.getSession(); return data.session; },
   async signOut(){ if(LIVE){ const c=await client(); await c.auth.signOut(); } },
+  async listAdmins(){ if(!LIVE) return []; const c=await client(); const {data}=await c.from('admins').select('email'); return (data||[]).map(r=>r.email); },
+  async addAdmin(email){ const c=await client(); const {error}=await c.from('admins').insert({email:email.toLowerCase()}); if(error) throw error; },
+  async removeAdmin(email){ const c=await client(); const {error}=await c.from('admins').delete().eq('email',email); if(error) throw error; },
   async uploadImage(file){
     if(LIVE){ const c=await client(); const path=Date.now()+'-'+file.name.replace(/[^\w.-]/g,''); const {error}=await c.storage.from('products').upload(path,file); if(error) throw error; return c.storage.from('products').getPublicUrl(path).data.publicUrl; }
     return await new Promise(r=>{ const img=new Image(); img.onload=()=>{ const s=Math.min(1,1000/img.width); const cv=document.createElement('canvas'); cv.width=img.width*s; cv.height=img.height*s; cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); r(cv.toDataURL('image/jpeg',.8)); }; img.src=URL.createObjectURL(file); });

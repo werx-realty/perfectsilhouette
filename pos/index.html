@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PS POS"><meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="https://cdn.shopify.com/s/files/1/0546/0964/1651/files/logo-perfect-silhouette-170.png?width=180">
+<title>POS – Perfect Silhouette</title>
+<style>
+:root{--bg:#f1f1f1;--panel:#fff;--text:#222;--muted:#666;--line:#e2e2e2;--accent:#2563eb;--top:#1a1a1a;--work:var(--bg);--chip:#ececec}
+[data-theme=darker]{--bg:#0b0b0c;--panel:#18181b;--text:#eee;--muted:#9a9aa0;--line:#2b2b30;--top:#000;--chip:#26262b}
+[data-theme=dark]{--bg:#1d1d20;--panel:#27272b;--text:#eee;--muted:#a1a1a6;--line:#37373c;--top:#111;--chip:#323237}
+[data-theme=grey]{--bg:#d6d7da;--panel:#ececed;--text:#222;--muted:#555;--line:#c4c5c8;--top:#3a3b3e;--chip:#d0d1d4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0}
+body{font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--work);overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit}input,select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%}
+.top{height:58px;background:var(--top);color:#fff;display:flex;align-items:center;gap:12px;padding:0 14px}
+.top b{font-size:16px}.top .store{background:#333;border-radius:8px;padding:6px 10px;font-weight:600}.top .sp{flex:1}.top button{background:#333;border:0;border-radius:8px;padding:8px 12px;color:#fff}
+.main{display:flex;height:calc(100% - 58px)}
+.left{flex:1;display:flex;flex-direction:column;min-width:0}
+.bar{display:flex;gap:8px;padding:12px;align-items:center}.bar input{flex:1}
+.chips{display:flex;gap:8px;padding:0 12px 10px;overflow-x:auto;flex:none}.chips button{background:var(--chip);border:0;border-radius:20px;padding:8px 14px;white-space:nowrap;font-weight:600}.chips button.on{background:var(--accent);color:#fff}
+.grid{flex:1;overflow:auto;padding:0 12px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-content:start}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
+.tile .ph{aspect-ratio:1;background:#f4f1ea;position:relative}.tile img{width:100%;height:100%;object-fit:cover}.tile.fit img{object-fit:contain}
+.tile .t{padding:8px 10px 2px;font-size:13px;font-weight:600;line-height:1.25;height:3.6em;overflow:hidden}.tile .p{padding:0 10px 9px;font-size:13px;color:var(--muted)}
+.tile .q{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.7);color:#fff;border-radius:8px;padding:2px 7px;font-size:11px}.tile.out{opacity:.45}
+.cart{width:380px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.cart h2{margin:0;padding:14px 16px;font-size:17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.lines{flex:1;overflow:auto}.line{display:flex;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center}
+.line img{width:48px;height:48px;border-radius:8px;object-fit:cover;background:#f4f1ea}.line .i{flex:1;min-width:0;font-size:13px}.line .i b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qty{display:flex;align-items:center;gap:4px}.qty button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:18px}.qty span{min-width:24px;text-align:center;font-weight:700}
+.sum{padding:12px 16px;border-top:1px solid var(--line);font-size:14px}.sum div{display:flex;justify-content:space-between;padding:3px 0}.sum .tot{font-size:22px;font-weight:800;padding-top:8px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 10px}.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px;font-weight:600}
+.pay{margin:0 16px 16px;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:18px;font-size:18px;font-weight:800}.pay:disabled{opacity:.4}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}.modal.on{display:flex}
+.box{background:var(--panel);border-radius:16px;padding:20px;width:100%;max-width:560px;max-height:90vh;overflow:auto}.box h3{margin:0 0 12px;font-size:19px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.vbtn{border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:10px;text-align:left}.vbtn small{display:block;color:var(--muted)}.vbtn.out{opacity:.4}
+.methods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.methods button{border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:14px 6px;font-weight:700}.methods button.on{border-color:var(--accent);color:var(--accent)}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.keys button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:14px;font-weight:700}
+.big{font-size:30px;font-weight:800;text-align:center;margin:8px 0}.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mt{margin-top:10px}.muted{color:var(--muted)}
+.pri{background:var(--accent);color:#fff;border:0}.full{width:100%}
+.login{max-width:420px;margin:10vh auto;background:var(--panel);border-radius:16px;padding:28px}.login img{height:80px;display:block;margin:0 auto 14px}
+.stores{display:grid;gap:10px}.stores button{border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:18px;font-size:18px;font-weight:700;text-align:left}.stores button small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.sale{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.receipt{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#fff;color:#000;padding:14px;border-radius:10px;border:1px dashed #bbb}.receipt div{display:flex;justify-content:space-between}
+@media print{body *{visibility:hidden}.receipt,.receipt *{visibility:visible}.receipt{position:absolute;left:0;top:0;width:80mm;border:0}}
+@media(max-width:820px){.cart{width:320px}}
+</style></head><body>
+<div id="app"></div>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<script src="/assets/config.js"></script><script src="/assets/products.js"></script><script src="/assets/ps-data.js"></script>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=c=>'$'+((c||0)/100).toFixed(2);const cents=v=>Math.round(parseFloat(v||0)*100);
+const IMG=(u,w)=>!u?'':/^(https?:|data:)/.test(u)?u:(u.startsWith('F/')?'https://cdn.shopify.com/s/files/1/0546/0964/1651/files/'+u.slice(2):'https://cdn.shopify.com/s/files/'+u)+(w?'?width='+w:'');
+const vname=v=>[v[0],v[1],v[2]].filter(x=>x&&x!=='Default Title').join(' / ')||'One size';
+const UI=JSON.parse(localStorage.getItem('ps_admin_ui')||'{}');document.documentElement.dataset.theme=UI.theme||'white';if(UI.work)document.documentElement.style.setProperty('--work',UI.work);
+const POS=JSON.parse(localStorage.getItem('ps_pos')||'{}');const savePOS=()=>localStorage.setItem('ps_pos',JSON.stringify(POS));
+let P=[],C=[],SET={},cart=[],disc=null,cust={},filt='all',q='',fitAll=!!POS.fit;
+const modal=h=>{$('#mbox').innerHTML=h;$('#modal').classList.add('on')},closeM=()=>$('#modal').classList.remove('on');
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeM()};
+const store=()=>(SET.stores||[]).find(s=>s.id===POS.store);
+const qty=(p,i)=>p.stock?((p.stock[POS.store]||[])[i]||0):(p.v[i][5]?null:0); /* null = not tracked */
+const inCart=(h,i)=>cart.filter(l=>l.h===h&&l.vi===i).reduce((a,l)=>a+l.q,0);
+
+async function boot(){const s=await PSDB.session();if(!s)return login();
+ app.innerHTML='<p style="text-align:center;padding:40px" class="muted">Loading…</p>';
+ [P,C,SET]=await Promise.all([PSDB.listProducts(),PSDB.listCollections(),PSDB.getSettings()]);P=P.filter(p=>p.status!=='draft');
+ if(!store())return pickStore();render()}
+function login(){app.innerHTML=`<div class="login"><img src="https://cdn.shopify.com/s/files/1/0546/0964/1651/files/logo-perfect-silhouette-170.png?width=300"><h2 style="text-align:center">Point of Sale</h2><input id="le" type="email" placeholder="Email" class="mt"><input id="lp" type="password" placeholder="Password" class="mt"><button class="btn pri full mt" id="lb">Log in</button><p class="muted" id="lm" style="text-align:center"></p></div>`;
+ $('#lb').onclick=async()=>{const r=await PSDB.signIn($('#le').value,$('#lp').value);if(r.error){$('#lm').textContent=r.error;return}boot()}}
+function pickStore(){app.innerHTML=`<div class="login"><h2 style="margin-top:0">Which store is this iPad in?</h2><div class="stores">${(SET.stores||[]).map(s=>`<button onclick="POS.store='${s.id}';savePOS();render()">${esc(s.name)}<small>${esc(s.address)}</small></button>`).join('')}</div><input id="cash" class="mt" placeholder="Cashier name (optional)" value="${esc(POS.cashier||'')}" onchange="POS.cashier=this.value;savePOS()"><p class="muted">Add stores in Admin → Settings → Stores.</p></div>`}
+
+function render(){const st=store();
+ app.innerHTML=`<div class="top"><b>Perfect Silhouette</b><span class="store">${esc(st.name)}</span><span class="muted" style="color:#aaa">${esc(POS.cashier||'')}</span><span class="sp"></span><button onclick="sales()">Today's sales</button><button onclick="pickStore()">Switch store</button><button onclick="menu()">☰</button></div>
+ <div class="main"><div class="left"><div class="bar"><input id="q" placeholder="Search products or style number" value="${esc(q)}" oninput="q=this.value;grid()"><button class="btn" onclick="fitAll=!fitAll;POS.fit=fitAll;savePOS();grid()">Fit</button></div>
+ <div class="chips"><button class="${filt==='all'?'on':''}" onclick="filt='all';render()">All</button>${C.filter(c=>(c.products||[]).length).map(c=>`<button class="${filt===c.h?'on':''}" onclick="filt='${c.h}';render()">${esc(c.t)}</button>`).join('')}</div>
+ <div class="grid" id="grid"></div></div>
+ <div class="cart"><h2>Current sale <button class="btn" style="padding:6px 10px;font-size:13px" onclick="if(cart.length&&confirm('Clear this sale?')){cart=[];disc=null;cust={};render()}">Clear</button></h2><div class="lines" id="lines"></div>
+ <div class="acts"><button class="btn" onclick="custDlg()">${cust.first||cust.phone?'👤 '+esc(cust.first||cust.phone):'+ Customer'}</button><button class="btn" onclick="discDlg()">${disc?'Discount ✓':'+ Discount'}</button></div>
+ <div class="sum" id="sum"></div><button class="pay" id="pay" onclick="payDlg()">Charge</button></div></div>`;grid();lines()}
+function grid(){const s=q.toLowerCase();let L=filt==='all'?P:(C.find(c=>c.h===filt)||{products:[]}).products.map(h=>P.find(p=>p.h===h)).filter(Boolean);
+ if(s)L=L.filter(p=>(p.t+' '+p.h+' '+p.ty).toLowerCase().includes(s));
+ $('#grid').innerHTML=L.map(p=>{const tracked=!!p.stock,tot=tracked?p.v.reduce((a,v,i)=>a+qty(p,i),0):null,out=tracked?tot<=0:!p.v.some(v=>v[5]);const pr=Math.min(...p.v.map(v=>cents(v[3])));
+ return `<button class="tile ${out?'out':''} ${fitAll?'fit':''}" onclick="pick('${p.h}')"><div class="ph"><img loading="lazy" src="${IMG(p.i[0],300)}">${tracked?`<span class="q">${tot} here</span>`:''}</div><div class="t">${esc(p.t)}</div><div class="p">${money(pr)}</div></button>`}).join('')||'<p class="muted">No products.</p>'}
+function pick(h){const p=P.find(x=>x.h===h);if(p.v.length===1)return add(p,0);
+ modal(`<h3>${esc(p.t)}</h3><div class="vgrid">${p.v.map((v,i)=>{const n=qty(p,i),left=n===null?null:n-inCart(h,i),out=n===null?!v[5]:left<=0;
+ return `<button class="vbtn ${out?'out':''}" onclick="add(P.find(x=>x.h==='${h}'),${i})"><b>${esc(vname(v))}</b><small>${money(cents(v[3]))} · ${n===null?(v[5]?'In stock':'Sold out'):left+' left here'}</small></button>`}).join('')}</div><button class="btn full mt" onclick="closeM()">Cancel</button>`)}
+function add(p,i){const n=qty(p,i);if(n!==null&&n-inCart(p.h,i)<=0&&!confirm('This store shows 0 left of this item. Sell anyway?'))return;
+ const ex=cart.find(l=>l.h===p.h&&l.vi===i);if(ex)ex.q++;else cart.push({k:p.h+'|'+i,h:p.h,vi:i,t:p.t,o:vname(p.v[i]),p:cents(p.v[i][3]),img:p.i[0]||'',q:1});closeM();lines()}
+function totals(){const sub=cart.reduce((a,l)=>a+l.p*l.q,0);let off=0;if(disc)off=disc.type==='percent'?Math.round(sub*disc.value/100):Math.min(sub,disc.off||Math.round(disc.value*100));
+ const rate=(store()||{}).tax||0,tax=Math.round((sub-off)*rate/100);return {sub,off,tax,rate,total:sub-off+tax}}
+function lines(){$('#lines').innerHTML=cart.length?cart.map((l,n)=>`<div class="line"><img src="${IMG(l.img,120)}"><div class="i"><b>${esc(l.t)}</b><span class="muted">${esc(l.o)} · ${money(l.p)}</span></div><div class="qty"><button onclick="chg(${n},-1)">−</button><span>${l.q}</span><button onclick="chg(${n},1)">+</button></div></div>`).join(''):'<p class="muted" style="text-align:center;padding:30px">Tap a product to add it.</p>';
+ const t=totals();$('#sum').innerHTML=`<div><span>Subtotal</span><span>${money(t.sub)}</span></div>${t.off?`<div><span>Discount</span><span>−${money(t.off)}</span></div>`:''}${t.rate?`<div><span>Tax (${t.rate}%)</span><span>${money(t.tax)}</span></div>`:''}<div class="tot"><span>Total</span><span>${money(t.total)}</span></div>`;
+ $('#pay').disabled=!cart.length;$('#pay').textContent=cart.length?'Charge '+money(t.total):'Charge'}
+function chg(n,d){cart[n].q+=d;if(cart[n].q<=0)cart.splice(n,1);lines()}
+function custDlg(){modal(`<h3>Customer</h3><div class="row2"><input id="cf" placeholder="First name" value="${esc(cust.first||'')}"><input id="cl" placeholder="Last name" value="${esc(cust.last||'')}"></div><input id="cp" class="mt" placeholder="Phone" value="${esc(cust.phone||'')}"><input id="ce" class="mt" placeholder="Email (for their customer record)" value="${esc(cust.email||'')}"><div class="row2 mt"><button class="btn" onclick="cust={};closeM();render()">Remove</button><button class="btn pri" onclick="cust={first:$('#cf').value,last:$('#cl').value,phone:$('#cp').value,email:$('#ce').value};closeM();render()">Save</button></div>`)}
+function discDlg(){modal(`<h3>Discount</h3><div class="row2"><select id="dt"><option value="percent">Percent %</option><option value="fixed">Amount $</option></select><input id="dv" type="number" placeholder="Value"></div><p class="muted">or a discount code</p><div class="row2"><input id="dc" placeholder="Code"><button class="btn" onclick="applyCode()">Apply code</button></div><p id="dm" class="muted"></p><div class="row2 mt"><button class="btn" onclick="disc=null;closeM();render()">Remove</button><button class="btn pri" onclick="const v=+$('#dv').value;if(v>0){disc={type:$('#dt').value,value:v};closeM();render()}">Apply</button></div>`)}
+async function applyCode(){const r=await PSDB.checkDiscount($('#dc').value,totals().sub);if(!r||r.error){$('#dm').textContent=r?r.error:'';return}disc={type:'code',code:r.code,off:r.off,value:0};closeM();render()}
+let method='Cash',tendered='';
+function payDlg(){const t=totals();tendered='';method='Cash';drawPay(t)}
+function drawPay(t){t=t||totals();const tc=cents(tendered||0);
+ modal(`<h3>Charge</h3><div class="big">${money(t.total)}</div><div class="methods">${['Cash','Card','Zelle','Other'].map(m=>`<button class="${method===m?'on':''}" onclick="method='${m}';drawPay()">${m}</button>`).join('')}</div>
+ ${method==='Cash'?`<input id="tend" inputmode="decimal" placeholder="Cash received" value="${esc(tendered)}" oninput="tendered=this.value;document.getElementById('chg').textContent='Change: '+money(Math.max(0,cents(this.value)-${t.total}))"><div class="keys">${[t.total,Math.ceil(t.total/2000)*2000,Math.ceil(t.total/5000)*5000,Math.ceil(t.total/10000)*10000].filter((v,i,a)=>a.indexOf(v)===i).map(v=>`<button onclick="tendered='${(v/100).toFixed(2)}';drawPay()">${money(v)}</button>`).join('')}</div><div class="big" id="chg" style="font-size:20px">Change: ${money(Math.max(0,tc-t.total))}</div>`:
+ method==='Card'?'<p class="muted">Run the card on your card reader for the total above, then tap Complete sale.</p>':method==='Zelle'?'<p class="muted">Confirm the Zelle payment arrived, then tap Complete sale.</p>':'<input id="oth" placeholder="Payment type (e.g. gift card, store credit)">'}
+ <div class="row2 mt"><button class="btn" onclick="closeM()">Back</button><button class="btn pri" onclick="complete()">Complete sale</button></div>`)}
+async function complete(){const t=totals();if(method==='Cash'&&tendered&&cents(tendered)<t.total)return alert('Cash received is less than the total');
+ const m=method==='Other'?($('#oth').value||'Other'):method;const now=new Date().toISOString();
+ const o={id:'PS'+Date.now().toString().slice(-8),date:now,customer:{...cust},items:cart.map(l=>({...l})),subtotal:t.sub,discount:t.off,discountCode:disc&&disc.code||'',tax:t.tax,shipping:0,total:t.total,
+  note:'',status:'open',payment:'paid',fulfillment:'fulfilled',source:'pos',store:POS.store,cashier:POS.cashier||'',method:m,tendered:method==='Cash'&&tendered?cents(tendered):0,
+  log:[{t:now,m:'Sold in store · '+store().name+' · '+m}]};
+ let r;try{r=await PSDB.createOrder(o)}catch(e){return alert('Sale not saved: '+e.message)}
+ o.number=r.number||o.number;
+ P=(await PSDB.listProducts()).filter(p=>p.status!=='draft');
+ receipt(o);cart=[];disc=null;cust={};render();}
+function receipt(o){const st=store();modal(`<h3>Sale complete ✓</h3><div class="receipt"><p style="text-align:center;margin:0 0 6px"><b>Perfect Silhouette</b><br>${esc(st.address)}<br>${esc(SET.phone||'')}</p><p style="margin:0 0 6px">Order #${o.number||o.id}<br>${new Date(o.date).toLocaleString()}</p>
+ ${o.items.map(i=>`<div><span>${i.q} × ${esc(i.t)}<br><small>${esc(i.o)}</small></span><span>${money(i.p*i.q)}</span></div>`).join('')}<hr><div><span>Subtotal</span><span>${money(o.subtotal)}</span></div>${o.discount?`<div><span>Discount</span><span>−${money(o.discount)}</span></div>`:''}${o.tax?`<div><span>Tax</span><span>${money(o.tax)}</span></div>`:''}<div><b>Total</b><b>${money(o.total)}</b></div><div><span>Paid (${esc(o.method)})</span><span>${money(o.tendered||o.total)}</span></div>${o.tendered?`<div><span>Change</span><span>${money(o.tendered-o.total)}</span></div>`:''}
+ <p style="text-align:center;margin:8px 0 0">Eligible returns within 30 days for store credit. Thank you!</p></div><div class="row2 mt"><button class="btn" onclick="window.print()">Print receipt</button><button class="btn pri" onclick="closeM()">New sale</button></div>`)}
+async function sales(){const all=await PSDB.listOrders(),d=new Date().toDateString();const L=all.filter(o=>o.source==='pos'&&o.store===POS.store&&o.status!=='cancelled'&&new Date(o.date).toDateString()===d);
+ const by={};L.forEach(o=>by[o.method]=(by[o.method]||0)+o.total);const tot=L.reduce((a,o)=>a+o.total,0);
+ modal(`<h3>Today · ${esc(store().name)}</h3><div class="big">${money(tot)}</div><p class="muted" style="text-align:center">${L.length} sales</p>${Object.entries(by).map(([m,v])=>`<div class="sale"><span>${esc(m)}</span><b>${money(v)}</b></div>`).join('')}<h3 class="mt">Sales</h3>${L.map(o=>`<div class="sale" onclick="receipt(${JSON.stringify(o).replace(/"/g,'&quot;')})"><span>#${o.number} · ${new Date(o.date).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} · ${o.items.reduce((a,i)=>a+i.q,0)} items</span><b>${money(o.total)}</b></div>`).join('')||'<p class="muted">No sales yet today.</p>'}<button class="btn full mt" onclick="closeM()">Close</button>`)}
+function menu(){modal(`<h3>Menu</h3><input class="mt" placeholder="Cashier name" value="${esc(POS.cashier||'')}" onchange="POS.cashier=this.value;savePOS()"><button class="btn full mt" onclick="location.href='/admin'">Open admin</button><button class="btn full mt" onclick="boot();closeM()">Refresh products</button><h3 class="mt">App color</h3><div class="row2">${['darker','dark','grey','white'].map(t=>`<button class="btn" onclick="UI.theme='${t}';localStorage.setItem('ps_admin_ui',JSON.stringify(UI));document.documentElement.dataset.theme='${t}'">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div><button class="btn full mt" onclick="PSDB.signOut().then(()=>location.reload())">Log out</button><button class="btn full mt" onclick="closeM()">Close</button>`)}
+boot();
+</script></body></html>

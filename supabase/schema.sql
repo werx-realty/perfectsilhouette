@@ -58,14 +58,23 @@ create or replace function public.place_order(p_order jsonb) returns jsonb langu
 declare
   it jsonb; items jsonb := '[]'::jsonb; prod jsonb; v jsonb; price int; sub int := 0; qty int;
   disc jsonb; off int := 0; ship int; s jsonb; num int; oid text; cust jsonb; email text; free_ship boolean := false;
+  is_pos boolean := (p_order->>'source') = 'pos' and public.is_admin(); store text := p_order->>'store'; vi int; skey text; tax int := 0;
 begin
   if jsonb_array_length(coalesce(p_order->'items','[]'::jsonb)) = 0 then raise exception 'Cart is empty'; end if;
   for it in select * from jsonb_array_elements(p_order->'items') loop
     select data into prod from products where id = it->>'h';
     if prod is null or coalesce(prod->>'status','active') = 'draft' then raise exception 'A product in your bag is no longer available'; end if;
-    v := prod->'v'->((it->>'vi')::int);
-    if v is null or coalesce((v->>5)::int, 0) = 0 then raise exception '% is sold out in that option', prod->>'t'; end if;
-    price := round((v->>3)::numeric * 100); qty := greatest(1, least(99, coalesce((it->>'q')::int, 1)));
+    vi := (it->>'vi')::int; v := prod->'v'->vi;
+    if v is null then raise exception 'Option not found for %', prod->>'t'; end if;
+    qty := greatest(1, least(99, coalesce((it->>'q')::int, 1)));
+    if prod ? 'stock' then
+      -- per-store inventory: POS takes from its own store, online takes from the store with the most
+      if is_pos and store is not null then skey := store;
+      else select key into skey from jsonb_each(prod->'stock') order by coalesce((value->>vi)::int,0) desc limit 1; end if;
+      if not is_pos and coalesce((prod->'stock'->skey->>vi)::int,0) < qty then raise exception '% is sold out in that option', prod->>'t'; end if;
+      update products set data = jsonb_set(data, array['stock', skey, vi::text], to_jsonb(greatest(0, coalesce((data->'stock'->skey->>vi)::int,0) - qty)), true), updated_at = now() where id = it->>'h';
+    elsif not is_pos and coalesce((v->>5)::int, 0) = 0 then raise exception '% is sold out in that option', prod->>'t'; end if;
+    price := round((v->>3)::numeric * 100);
     sub := sub + price * qty;
     items := items || jsonb_build_object('k', it->>'k', 'h', it->>'h', 'vi', (it->>'vi')::int, 't', prod->>'t', 'o', it->>'o', 'p', price, 'q', qty, 'img', prod->'i'->>0);
   end loop;
@@ -79,15 +88,24 @@ begin
       elsif disc->>'type' = 'shipping' then free_ship := true; end if;
     else disc := null; end if;
   end if;
+  if is_pos then
+    off := least(sub, greatest(0, coalesce((p_order->>'discount')::int, 0)));
+    tax := greatest(0, coalesce((p_order->>'tax')::int, 0));
+    ship := 0;
+  else
   ship := case when free_ship or sub > coalesce((s->>'freeOver')::numeric,100)*100 then 0 else round(coalesce((s->>'shipFlat')::numeric,8)*100) end;
+  end if;
   num := nextval('order_number');
   oid := 'PS' || num;
   insert into orders(id, data) values (oid, jsonb_build_object(
     'id', oid, 'number', num, 'date', now(), 'customer', p_order->'customer', 'items', items,
     'subtotal', sub, 'discount', off, 'discountCode', case when disc is null then '' else disc->>'code' end,
-    'shipping', ship, 'total', sub - off + ship, 'note', coalesce(p_order->>'note',''),
-    'status', 'open', 'payment', 'pending', 'fulfillment', 'unfulfilled', 'source', 'web',
-    'log', jsonb_build_array(jsonb_build_object('t', now(), 'm', 'Order placed'))));
+    'shipping', ship, 'tax', tax, 'total', sub - off + ship + tax, 'note', coalesce(p_order->>'note',''),
+    'status', 'open', 'payment', case when is_pos then 'paid' else 'pending' end, 'fulfillment', case when is_pos then 'fulfilled' else 'unfulfilled' end,
+    'source', case when is_pos then 'pos' else 'web' end, 'store', case when is_pos then store end,
+    'method', case when is_pos then p_order->>'method' end, 'tendered', case when is_pos then coalesce((p_order->>'tendered')::int,0) else 0 end,
+    'cashier', case when is_pos then p_order->>'cashier' else '' end,
+    'log', jsonb_build_array(jsonb_build_object('t', now(), 'm', case when is_pos then 'Sold in store · ' || coalesce(store,'') || ' · ' || coalesce(p_order->>'method','') else 'Order placed' end))));
   email := lower(coalesce(p_order->'customer'->>'email',''));
   if email <> '' then
     select data into cust from customers where id = email;
@@ -110,4 +128,4 @@ create policy "admin upload product images" on storage.objects for insert to aut
 drop policy if exists "admin delete product images" on storage.objects;
 create policy "admin delete product images" on storage.objects for delete to authenticated using (bucket_id = 'products' and public.is_admin());
 
-insert into settings(id, data) values ('store', '{"name":"Perfect Silhouette","email":"info@perfect-silhouette.com","phone":"661-404-7417","shipFlat":8,"freeOver":100,"currency":"USD","announcement":"Free shipping on orders over $100."}') on conflict (id) do nothing;
+insert into settings(id, data) values ('store', '{"name":"Perfect Silhouette","email":"info@perfect-silhouette.com","phone":"661-404-7417","shipFlat":8,"freeOver":100,"currency":"USD","announcement":"Free shipping on orders over $100.","stores":[{"id":"delano","name":"Delano","address":"816 11th Avenue, Delano, CA 93215","tax":0},{"id":"bakersfield","name":"Bakersfield","address":"3699 Ming Avenue, Suite H, Bakersfield, CA 93309","tax":0}]}') on conflict (id) do nothing;
