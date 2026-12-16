@@ -115,7 +115,7 @@ function secHTML(x){return window.PSX?PSX.render(x,{card,BY}):''}
 function applySections(){const home=document.querySelector('.ps-home');if(!home)return;const secs=(SET.sections||[]).filter(x=>!x.hidden);if(!secs.length)return;if(window.PSX)PSX.loadFonts(PSX.fontsUsed(secs));
  const benefits=home.querySelector('.ps-benefits'),prodSec=home.querySelector('.ps-products')&&home.querySelector('.ps-products').closest('section'),bout=home.querySelector('.ps-boutiques');
  const at={top:benefits,middle:prodSec};
- ['top','middle','bottom'].forEach(pos=>{const html=secs.filter(x=>(x.pos||'bottom')===pos).map(secHTML).join('');if(!html)return;
+ ['top','middle','bottom'].forEach(pos=>{const html=secs.filter(x=>(x.pos||'bottom')===pos).map(x=>`<div data-edit="sec:${x.id}">${secHTML(x)}</div>`).join('');if(!html)return;
   if(pos==='bottom'&&bout)bout.insertAdjacentHTML('beforebegin',html);else if(at[pos])at[pos].insertAdjacentHTML('afterend',html);else home.insertAdjacentHTML('beforeend',html)});}
 function applyMenu(){const M=SET.menu;if(!M||!M.length)return;
  const html=M.map(m=>m.children&&m.children.length?`<details class="ps-nav-group"><summary>${esc(m.label)}</summary><div>${m.children.map(c=>`<a href="${esc(c.link)}">${esc(c.label)}</a>`).join('')}</div></details>`:`<a href="${esc(m.link)}">${esc(m.label)}</a>`).join('');
@@ -135,7 +135,22 @@ function applyContent(){const path=location.pathname.replace(/\.html$/,'').repla
  const pg=(SET.pages||{})[path];if(pg){const box=document.querySelector('main .ps-prose, main .ps-contact');if(box)box.innerHTML=pg}}
 function captureSource(){const u=new URLSearchParams(location.search);const src=u.get('utm_source')||u.get('ref');if(src)store.set('ps_src',{src,campaign:u.get('utm_campaign')||'',t:Date.now()});
  const add=u.get('add');if(add){const [h,vi]=add.split(':');if(BY[h]){const i=+vi||Math.max(0,BY[h].v.findIndex(v=>v[5]));addToCart(h,i,1);}}}
-document.addEventListener('DOMContentLoaded',async()=>{updateCount();await loadLive();applyMenu();applyContent();applySections();renderCustomPage();captureSource();renderLiveProduct();initProduct();initCollection();initSearch();initCart();initCheckout();
+const EDITOR=new URLSearchParams(location.search).has('editor');let ORIG=null;
+function markEdit(){const q=(sel,k)=>{const e=document.querySelector(sel);if(e)e.dataset.edit=k};q('.ps-announcement','announcement');q('.ps-header','menu');q('.ps-hero','hero');q('.ps-benefits','fixed:Benefits bar');
+ const pr=document.querySelector('.ps-products');if(pr){const s=pr.closest('section');if(s)s.dataset.edit='featured'}
+ document.querySelectorAll('.ps-home > section.ps-shell').forEach(s=>{if(!s.dataset.edit)s.dataset.edit='fixed:'+((s.querySelector('h2')||{}).textContent||'Section')});q('.ps-footer','fixed:Footer')}
+function previewApply(d){SET=d||{};const m=document.querySelector('main'),hd=document.querySelector('#shopify-section-header');m.innerHTML=ORIG.main;hd.innerHTML=ORIG.head;
+ if(SET.announcement)document.querySelectorAll('.ps-announcement').forEach(a=>a.textContent=SET.announcement);applyMenu();applyContent();applySections();markEdit();if(window._sel)selEdit(window._sel)}
+function selEdit(k){window._sel=k;document.querySelectorAll('[data-edit].ps-on').forEach(e=>e.classList.remove('ps-on'));const e=document.querySelector(`[data-edit="${k}"]`);if(e){e.classList.add('ps-on');const r=e.getBoundingClientRect();if(r.top<0||r.top>innerHeight-80)e.scrollIntoView({behavior:'smooth',block:'start'})}}
+function initEditor(o){if(!EDITOR||!o)return;ORIG=o;
+ document.head.insertAdjacentHTML('beforeend',`<style>[data-edit]{position:relative;cursor:pointer}[data-edit]:hover{outline:2px dashed #2f7dff;outline-offset:-2px}[data-edit].ps-on{outline:3px solid #2f7dff!important;outline-offset:-3px}[data-edit]:hover::after,[data-edit].ps-on::after{content:attr(data-label);position:absolute;top:0;left:0;background:#2f7dff;color:#fff;font:600 12px/1 system-ui;padding:5px 8px;z-index:50;pointer-events:none}</style>`);
+ const label=()=>document.querySelectorAll('[data-edit]').forEach(e=>{const k=e.dataset.edit;e.dataset.label=k.startsWith('fixed:')?k.slice(6)+' (original — locked)':({announcement:'Announcement bar',menu:'Menu',hero:'Hero',featured:'Featured products'})[k]||'Your section'});
+ const mo=new MutationObserver(label);mo.observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-edit]');e.preventDefault();e.stopPropagation();if(t){selEdit(t.dataset.edit);parent.postMessage({ps:'select',key:t.dataset.edit},'*')}},true);
+ document.addEventListener('submit',e=>e.preventDefault(),true);
+ addEventListener('message',e=>{const m=e.data||{};if(m.ps==='draft')previewApply(m.set);if(m.ps==='select')selEdit(m.key)});
+ markEdit();label();parent.postMessage({ps:'ready'},'*')}
+document.addEventListener('DOMContentLoaded',async()=>{updateCount();const _m=document.querySelector('main'),_h=document.querySelector('#shopify-section-header');const _o=_m&&_h?{main:_m.innerHTML,head:_h.innerHTML}:null;await loadLive();applyMenu();applyContent();applySections();renderCustomPage();if(!EDITOR)captureSource();renderLiveProduct();initProduct();initCollection();initSearch();initCart();initCheckout();initEditor(_o);
  document.querySelectorAll('.ps-language button[lang="es"]').forEach(b=>b.onclick=e=>{e.preventDefault();const t=document.querySelector('.ps-toast')||document.body.appendChild(Object.assign(document.createElement('div'),{className:'ps-toast'}));t.textContent='Español — coming soon';t.style.display='block';setTimeout(()=>t.style.display='none',2200)});
 });
 })();
